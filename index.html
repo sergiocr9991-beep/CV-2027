@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sergio Coll Ramírez | Diseñador gráfico y motion designer</title>
+<meta name="description" content="Portafolio de Sergio Coll Ramírez, diseñador gráfico y motion designer en Bogotá. Publicidad digital, motion graphics, CTV y OLV.">
+<meta name="theme-color" content="#16151a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#d9d8d3;      /* gris cámara */
+  --paper-2:#cfcec8;
+  --ink:#16151a;        /* tinta */
+  --ink-2:#3a3940;
+  --mute:#6b6a70;
+  --magenta:#e0137d;    /* keyframe */
+  --cyan:#13a9c9;       /* señal */
+  --sun:#e9b913;
+  --max:1240px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Barras de color (motivo broadcast) ---------- */
+.bars{display:flex;height:6px}
+.bars i{flex:1}
+.bars i:nth-child(1){background:#bdbdb6}.bars i:nth-child(2){background:var(--sun)}.bars i:nth-child(3){background:var(--cyan)}
+.bars i:nth-child(4){background:#3fae5a}.bars i:nth-child(5){background:var(--magenta)}.bars i:nth-child(6){background:#d63a2f}.bars i:nth-child(7){background:#2d3aa8}
+
+/* ---------- Intro ---------- */
+.intro{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:clip-path 1s var(--ease)}
+.intro.done{clip-path:inset(0 0 100% 0);pointer-events:none}
+.intro svg{width:min(340px,60vw);overflow:visible}
+.intro path{fill:none;stroke:var(--paper);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.intro .tc{position:absolute;left:24px;bottom:22px;font-family:var(--mono);font-size:13px;color:#a9a8ae}
+.intro .skip{position:absolute;right:20px;bottom:14px;background:none;border:1px solid #4a4950;border-radius:999px;color:#cfcec8;padding:8px 14px;cursor:pointer;font-size:14px}
+.intro .bars{position:absolute;left:0;right:0;top:0;transform-origin:left;transform:scaleX(0);animation:barsIn 1.6s var(--ease) forwards}
+@keyframes barsIn{to{transform:scaleX(1)}}
+
+/* ---------- Navegación ---------- */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;width:min(var(--max),calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(22,21,26,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--paper)}
+.logo{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink);font-size:15px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;color:#cfcec8;transition:background .2s,color .2s}
+.nav-links a:hover,.nav-links a.on{background:rgba(255,255,255,.1);color:#fff}
+.nav-right{display:flex;gap:6px;align-items:center}
+.lang{display:flex;border:1px solid #4a4950;border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#a9a8ae;padding:5px 10px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
+.lang button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.cta{background:var(--magenta);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;perspective:1100px;padding:120px 0 80px}
+.stage{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.fly{position:absolute;left:50%;top:50%;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(22,21,26,.55);will-change:transform;background:var(--ink)}
+.fly img{width:100%;height:100%;object-fit:cover}
+.fly.txt{display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--paper);font-size:22px;letter-spacing:-.03em;padding:12px;text-align:center}
+.fly.txt.m{background:var(--magenta)}.fly.txt.c{background:var(--cyan);color:var(--ink)}.fly.txt.s{background:var(--sun);color:var(--ink)}
+.hero-copy{position:relative;z-index:2;text-align:center;max-width:980px;padding:0 20px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(54px,11vw,168px);line-height:.86;letter-spacing:-.065em;margin:0;font-variation-settings:"opsz" 96}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.ready .hero h1 .ln span{transform:none}
+.ready .hero h1 .ln:nth-child(2) span{transition-delay:.08s}
+.hero .role{font-family:var(--display);font-size:clamp(20px,2.6vw,30px);font-weight:500;letter-spacing:-.02em;margin:22px 0 6px}
+.hero .now{color:var(--ink-2);margin:0}
+.now .live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--magenta);margin-right:8px;vertical-align:1px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--ink);transition:transform .25s var(--ease),background .2s,color .2s;cursor:pointer;background:transparent}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill:hover{background:var(--magenta);border-color:var(--magenta)}
+.scrub{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.scrub .track{flex:1;height:2px;background:rgba(22,21,26,.18);position:relative}
+.scrub .head{position:absolute;top:-6px;width:2px;height:14px;background:var(--magenta);left:0}
+
+/* ---------- Secciones ---------- */
+section,footer{position:relative;scroll-margin-top:80px}
+.block{padding:130px 0}
+.kicker{font-family:var(--display);font-size:clamp(34px,5vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1;margin:0 0 18px}
+.lede{max-width:56ch;color:var(--ink-2);margin:0}
+
+/* Manifiesto */
+.manifesto{background:var(--ink);color:var(--paper)}
+.manifesto p{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.6vw,66px);line-height:1.08;letter-spacing:-.04em;margin:0;max-width:22ch}
+.manifesto .w{opacity:.16;transition:opacity .2s linear}
+.manifesto .w.on{opacity:1}
+.manifesto .tag{display:inline-block;font-family:var(--body);font-size:.32em;letter-spacing:0;font-weight:600;vertical-align:middle;padding:.35em .8em;border-radius:999px;margin:0 .2em;transform:rotate(-4deg)}
+.tag.m{background:var(--magenta);color:#fff}.tag.c{background:var(--cyan);color:var(--ink);transform:rotate(3deg)!important}
+.manifesto .sign{margin-top:48px;color:#a9a8ae;font-size:16px}
+
+/* Servicios colgantes */
+.services{overflow:hidden}
+.rail{position:relative;margin-top:60px;height:420px}
+.rail:before{content:"";position:absolute;left:-5%;right:-5%;top:0;height:2px;background:var(--ink);transform:rotate(-1.2deg)}
+.hang{position:absolute;top:0;width:210px;transform-origin:50% 0;will-change:transform}
+.hang .str{display:block;width:1.5px;margin:0 auto;background:var(--ink)}
+.hang .pin{display:block;width:12px;height:12px;border-radius:50%;background:var(--ink);margin:-2px auto 0}
+.hang .card{margin-top:-4px;padding:22px 20px 24px;border-radius:12px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 22px 40px -24px rgba(22,21,26,.5);cursor:grab}
+.hang h3{font-family:var(--display);font-size:24px;line-height:1.02;letter-spacing:-.035em;margin:0}
+.hang p{font-size:14.5px;line-height:1.45;margin:0}
+.k1 .card{background:var(--ink);color:var(--paper)}
+.k2 .card{background:var(--magenta);color:#fff}
+.k3 .card{background:#f1f0ec}
+.k4 .card{background:var(--cyan)}
+.k5 .card{background:var(--sun)}
+.k6 .card{background:#f1f0ec}
+
+/* Proyectos horizontales */
+.work{background:var(--paper-2)}
+.work-pin{height:var(--pin-h,300vh)}
+.work-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
+.work-head .count{font-family:var(--mono);font-size:13px;color:var(--ink-2);white-space:nowrap}
+.strip{display:flex;gap:28px;padding-left:max(24px,calc((100vw - var(--max))/2));will-change:transform}
+.proj{flex:0 0 auto;width:min(440px,78vw);border:0;padding:0;background:none;text-align:left;cursor:pointer}
+.proj .shot{aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:var(--ink);transform:rotate(var(--r,0deg));transition:transform .5s var(--ease)}
+.proj .shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.proj:hover .shot{transform:rotate(0) translateY(-6px)}
+.proj:hover .shot img{transform:scale(1.05)}
+.proj h3{font-family:var(--display);font-size:24px;letter-spacing:-.035em;line-height:1.1;margin:18px 0 4px}
+.proj span{color:var(--ink-2);font-size:15px}
+.proj.more .shot{display:grid;place-items:center;background:var(--ink);color:var(--paper);font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.04em;text-align:center;padding:20px}
+
+/* Línea de tiempo tipo editor */
+.editor{margin-top:56px;background:var(--ink);color:var(--paper);border-radius:20px;padding:20px 20px 24px;overflow:hidden}
+.ed-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:13px;color:#a9a8ae;margin-bottom:16px}
+.ed-top .tcode{color:var(--paper);font-size:15px}
+.ruler{position:relative;height:22px;margin-left:56px;border-bottom:1px solid #3a3940}
+.ruler span{position:absolute;bottom:4px;font-family:var(--mono);font-size:11px;color:#8d8c92;transform:translateX(-50%)}
+.ruler span:before{content:"";position:absolute;left:50%;top:18px;width:1px;height:6px;background:#55545a}
+.tracks{position:relative}
+.trk{display:flex;align-items:center;height:62px;border-bottom:1px solid #2a2930}
+.trk b{width:56px;flex:0 0 56px;font-family:var(--mono);font-size:12px;color:#8d8c92;font-weight:400}
+.lane{position:relative;flex:1;height:44px}
+.clip{position:absolute;top:0;height:44px;border-radius:7px;border:0;padding:0 12px;text-align:left;font-size:13px;font-weight:600;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease),filter .2s,box-shadow .2s}
+.in .clip{transform:scaleX(1)}
+.clip:hover{filter:brightness(1.1)}
+.clip[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper)}
+.clip.v{background:var(--magenta);color:#fff}
+.clip.v2{background:var(--cyan);color:var(--ink)}
+.clip.a{background:#4b4a52;color:var(--paper)}
+.clip.now{background:linear-gradient(90deg,var(--sun) 55%,rgba(233,185,19,.25));color:var(--ink)}
+.clip.cut{border-top-left-radius:0;border-bottom-left-radius:0}
+.playhead{position:absolute;top:-22px;bottom:0;width:2px;background:var(--paper);left:56px;pointer-events:none;transition:left 2.2s var(--ease)}
+.playhead:before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:9px solid var(--paper)}
+.detail{display:grid;grid-template-columns:220px 1fr;gap:28px;margin-top:22px;padding-top:20px;border-top:1px solid #2a2930;min-height:150px}
+.detail .when{font-family:var(--mono);font-size:13px;color:#a9a8ae}
+.detail h3{font-family:var(--display);font-size:30px;letter-spacing:-.04em;line-height:1.05;margin:0 0 4px}
+.detail h4{margin:0 0 12px;font-weight:500;color:#cfcec8}
+.detail p{margin:0;color:#bdbcc2;max-width:62ch}
+.detail .fade{animation:fadeIn .5s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}}
+.joblist{display:none}
+
+/* Educación y herramientas */
+.facts{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:56px;margin-top:56px}
+.facts h3{font-family:var(--display);font-size:20px;letter-spacing:-.02em;margin:0 0 18px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.edu-item{margin-bottom:22px}
+.edu-item strong{display:block;font-family:var(--display);font-size:21px;line-height:1.15;letter-spacing:-.025em;font-weight:600}
+.edu-item span{color:var(--ink-2);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools li{list-style:none;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;font-size:15px;font-weight:500}
+.tools{padding:0;margin:0}
+.lang-row{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.meter{height:8px;background:rgba(22,21,26,.12);border-radius:99px;margin-bottom:22px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink);border-radius:inherit}
+
+/* Contacto */
+.contact{background:var(--ink);color:var(--paper);overflow:hidden;padding:110px 0 0}
+.marquee{display:flex;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(80px,16vw,240px);letter-spacing:-.06em;line-height:1;user-select:none}
+.marquee div{display:flex;animation:mq 22s linear infinite;padding-right:.3em}
+.marquee span{padding-right:.3em}
+.marquee span:nth-child(even){-webkit-text-stroke:2px var(--paper);color:transparent}
+@keyframes mq{to{transform:translateX(-100%)}}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;padding:70px 0 80px}
+.contact-grid p{font-size:20px;color:#cfcec8;max-width:40ch;margin:0}
+.links{display:flex;flex-direction:column;gap:2px}
+.links a,.links button{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border:0;border-bottom:1px solid #3a3940;background:none;color:var(--paper);text-decoration:none;font-size:19px;cursor:pointer;text-align:left;transition:padding .3s var(--ease),color .2s}
+.links a:hover,.links button:hover{padding-left:14px;color:var(--magenta)}
+.links small{font-family:var(--mono);font-size:12px;color:#8d8c92}
+.foot{display:flex;justify-content:space-between;gap:16px;padding:22px 0 26px;color:#8d8c92;font-size:14px;border-top:1px solid #2a2930}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;background:rgba(22,21,26,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.m-card{width:min(760px,100%);background:var(--paper);border-radius:20px;overflow:hidden;transform:translateY(30px) scale(.97);transition:transform .45s var(--ease)}
+.modal.open .m-card{transform:none}
+.m-img{aspect-ratio:3/2;max-height:56vh;background:var(--ink)}
+.m-img img{width:100%;height:100%;object-fit:contain}
+.m-body{padding:24px 26px 26px;position:relative}
+.m-body h3{font-family:var(--display);font-size:30px;letter-spacing:-.04em;line-height:1.05;margin:0 48px 6px 0}
+.m-body .type{color:var(--magenta);font-weight:600;font-size:15px}
+.m-body p{color:var(--ink-2);margin:10px 0 20px}
+.m-close{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:22px;cursor:pointer;line-height:1}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--paper);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;z-index:160;transition:.35s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Aparición por bloque (un solo patrón, sobrio) */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .nav-links{display:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts>div:first-child{grid-column:1/-1}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .nav{padding:6px 6px 6px 12px}
+  .logo span{display:none}
+  .cta{padding:9px 14px;font-size:14px}
+  .block{padding:96px 0}
+  .hero{padding:110px 0 90px}
+  /* Servicios: carrusel táctil */
+  .rail{height:auto;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 30px;margin-inline:-18px}
+  .rail:before{display:none}
+  .hang{position:relative;left:auto!important;flex:0 0 72%;scroll-snap-align:center;transform:none!important}
+  .hang .str,.hang .pin{display:none}
+  .hang .card{margin-top:0;min-height:200px}
+  /* Proyectos: scroll horizontal nativo */
+  .work-pin{height:auto!important}
+  .work-sticky{position:relative;height:auto;padding:96px 0}
+  .strip{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 10px;gap:18px}
+  .proj{scroll-snap-align:center}
+  /* Experiencia: lista */
+  .editor{display:none}
+  .joblist{display:block;margin-top:40px;border-left:2px solid var(--ink);padding-left:22px}
+  .joblist article{position:relative;margin-bottom:34px}
+  .joblist article:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--magenta)}
+  .joblist .when{font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+  .joblist h3{font-family:var(--display);font-size:24px;letter-spacing:-.035em;line-height:1.1;margin:4px 0 2px}
+  .joblist h4{margin:0 0 8px;font-weight:500;color:var(--ink-2)}
+  .joblist p{margin:0;font-size:15.5px}
+  .facts{grid-template-columns:1fr;gap:40px}
+  .scrub{display:none}
+  .foot{flex-direction:column}
+  .contact-grid p{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .marquee div{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Intro: firma trazada + timecode -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <svg viewBox="0 0 300 160">
+    <path id="sig" d="M128 34c-20-16-70-12-70 16 0 30 72 24 72 56 0 30-56 36-80 12 M246 50c-14-22-70-24-80 14-10 40 30 58 62 40 10-6 16-12 20-18"/>
+  </svg>
+  <div class="tc" id="introTc">00:00:00:00</div>
+  <button class="skip" id="skip" data-i18n="skip">Saltar intro</button>
+</div>
+
+<nav class="nav" aria-label="Principal">
+  <a class="logo" href="#inicio"><b>SC</b><span>Sergio Coll</span></a>
+  <div class="nav-links">
+    <a href="#servicios" data-i18n="nav_services">Servicios</a>
+    <a href="#proyectos" data-i18n="nav_work">Proyectos</a>
+    <a href="#experiencia" data-i18n="nav_exp">Experiencia</a>
+    <a href="#formacion" data-i18n="nav_edu">Formación</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="cta" href="#contacto" data-i18n="nav_cta">Hablemos</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1><span class="ln"><span>Sergio Coll</span></span><span class="ln"><span>Ramírez</span></span></h1>
+    <p class="role" data-i18n="hero_role">Diseñador gráfico y motion designer</p>
+    <p class="now"><span class="live"></span><span data-i18n="hero_now">Designer en ShowHeroes Group, remoto desde Bogotá</span></p>
+    <div class="hero-actions">
+      <a class="btn fill" href="#proyectos" data-i18n="hero_cta1">Ver proyectos</a>
+      <a class="btn" href="#contacto" data-i18n="hero_cta2">Contactar</a>
+    </div>
+  </div>
+  <div class="scrub" aria-hidden="true"><span id="tcLeft">00:00:00:00</span><div class="track"><div class="head" id="scrubHead"></div></div><span>SCR_PORTFOLIO_2026</span></div>
+</header>
+
+<main>
+  <section class="manifesto block" aria-label="Manifiesto">
+    <div class="wrap">
+      <p id="manifesto" data-i18n-html="manifesto">Diseño piezas que se mueven. <span class="tag m">motion</span> Publicidad digital, animación y formatos para pantallas de todos los tamaños, del móvil al televisor <span class="tag c">CTV</span> con una idea clara en cada cuadro.</p>
+      <p class="sign" data-i18n="manifesto_sign">Sergio Coll Ramírez, Bogotá</p>
+    </div>
+  </section>
+
+  <section class="services block" id="servicios">
+    <div class="wrap">
+      <h2 class="kicker rv" data-i18n="svc_title">Lo que hago</h2>
+      <p class="lede rv" data-i18n="svc_lede">Del concepto a la pieza final, adaptada a cada formato y canal. Pasa el cursor o desliza las tarjetas.</p>
+      <div class="rail" id="rail">
+        <div class="hang k1" data-len="40"><span class="str"></span><span class="pin"></span><div class="card"><h3 data-i18n="s1_t">Publicidad digital</h3><p data-i18n="s1_d">Banners, rich media y piezas para campañas en web y redes.</p></div></div>
+        <div class="hang k2" data-len="110"><span class="str"></span><span class="pin"></span><div class="card"><h3>Motion graphics</h3><p data-i18n="s2_d">Animación de marca, video social y piezas promocionales.</p></div></div>
+        <div class="hang k3" data-len="60"><span class="str"></span><span class="pin"></span><div class="card"><h3>CTV y OLV</h3><p data-i18n="s3_d">Formatos para Connected TV y video online.</p></div></div>
+        <div class="hang k4" data-len="130"><span class="str"></span><span class="pin"></span><div class="card"><h3 data-i18n="s4_t">Formatos interactivos</h3><p data-i18n="s4_d">Piezas publicitarias con interacción, en Google Web Designer.</p></div></div>
+        <div class="hang k5" data-len="50"><span class="str"></span><span class="pin"></span><div class="card"><h3 data-i18n="s5_t">Redes y email</h3><p data-i18n="s5_d">Contenido para social media, pauta y email marketing.</p></div></div>
+        <div class="hang k6" data-len="95"><span class="str"></span><span class="pin"></span><div class="card"><h3 data-i18n="s6_t">Branding e ilustración</h3><p data-i18n="s6_d">Identidad visual, logotipos, póster e ilustración editorial.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="proyectos">
+    <div class="work-pin" id="workPin">
+      <div class="work-sticky">
+        <div class="wrap work-head">
+          <div>
+            <h2 class="kicker" data-i18n="work_title">Proyectos</h2>
+            <p class="lede" data-i18n="work_lede">Selección de Behance. Abre cada proyecto para ver el detalle.</p>
+          </div>
+          <span class="count" id="workCount">01 / 05</span>
+        </div>
+        <div class="strip" id="strip">
+          <button class="proj" style="--r:-2deg" data-key="p1" data-img="assets/drumming-identity.png" data-url="https://www.behance.net/gallery/219244189/Drumming-Identity-Personal-Branding">
+            <div class="shot"><img src="assets/drumming-identity.png" alt="Drumming Identity" loading="lazy"></div>
+            <h3>Drumming Identity</h3><span data-i18n="p1_t">Branding personal</span>
+          </button>
+          <button class="proj" style="--r:1.5deg" data-key="p2" data-img="assets/social-carousels.png" data-url="https://www.behance.net/gallery/218906113/Social-Media-Carousels-Product-Design">
+            <div class="shot"><img src="assets/social-carousels.png" alt="Social Media Carousels" loading="lazy"></div>
+            <h3>Social Media Carousels</h3><span data-i18n="p2_t">Redes sociales y producto</span>
+          </button>
+          <button class="proj" style="--r:-1deg" data-key="p3" data-img="assets/poster-mixed-media.png" data-url="https://www.behance.net/gallery/218901535/Poster-Illustration-Mixed-Media">
+            <div class="shot"><img src="assets/poster-mixed-media.png" alt="Poster and Illustration" loading="lazy"></div>
+            <h3>Poster &amp; Illustration</h3><span data-i18n="p3_t">Póster e ilustración, técnica mixta</span>
+          </button>
+          <button class="proj" style="--r:2deg" data-key="p4" data-img="assets/mom-records.png" data-url="https://www.behance.net/gallery/185901455/MOM-Records-Logo-Design-Branding">
+            <div class="shot"><img src="assets/mom-records.png" alt="MOM Records" loading="lazy"></div>
+            <h3>MOM Records</h3><span data-i18n="p4_t">Logotipo e identidad</span>
+          </button>
+          <button class="proj" style="--r:-1.5deg" data-key="p5" data-img="assets/la-mascara.png" data-url="https://www.behance.net/gallery/172022737/Childrens-Story-La-Mascara-Illustration">
+            <div class="shot"><img src="assets/la-mascara.png" alt="La Máscara" loading="lazy"></div>
+            <h3>La Máscara</h3><span data-i18n="p5_t">Ilustración editorial infantil</span>
+          </button>
+          <a class="proj more" href="https://www.behance.net/Sergio_cr" target="_blank" rel="noopener">
+            <div class="shot" data-i18n="more">Ver todo en Behance</div>
+            <h3>Behance</h3><span>behance.net/Sergio_cr</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experiencia">
+    <div class="wrap">
+      <h2 class="kicker rv" data-i18n="exp_title">Experiencia</h2>
+      <p class="lede rv" data-i18n="exp_lede">Mi recorrido como una línea de tiempo de edición. Selecciona un clip para ver el detalle.</p>
+
+      <div class="editor rv" id="editor">
+        <div class="ed-top"><span>SECUENCIA_CARRERA</span><span class="tcode" id="edTc">2023.07</span></div>
+        <div class="ruler" id="ruler"></div>
+        <div class="tracks" id="tracks">
+          <div class="trk"><b>V1</b><div class="lane" data-track="v1"></div></div>
+          <div class="trk"><b>V2</b><div class="lane" data-track="v2"></div></div>
+          <div class="trk"><b>A1</b><div class="lane" data-track="a1"></div></div>
+          <div class="playhead" id="playhead"></div>
+        </div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+
+      <div class="joblist" id="joblist"></div>
+    </div>
+  </section>
+
+  <section class="block" id="formacion" style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="kicker rv" data-i18n="edu_title">Formación y herramientas</h2>
+      <div class="facts">
+        <div class="rv">
+          <h3 data-i18n="edu_h">Educación</h3>
+          <div class="edu-item"><strong data-i18n="edu1_t">Especialización en Diseño y Creación con Inteligencia Artificial</strong><span data-i18n="edu1_d">Universidad Jorge Tadeo Lozano, 2026, en curso</span></div>
+          <div class="edu-item"><strong data-i18n="edu2_t">Profesional en Diseño Gráfico</strong><span data-i18n="edu2_d">Politécnico Grancolombiano, 2019 – 2023</span></div>
+        </div>
+        <div class="rv">
+          <h3 data-i18n="tools_h">Herramientas</h3>
+          <ul class="tools"><li>After Effects</li><li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li><li>Figma</li><li>InDesign</li><li>Google Web Designer</li></ul>
+        </div>
+        <div class="rv">
+          <h3 data-i18n="lang_h">Idiomas</h3>
+          <div class="lang-row"><span data-i18n="es">Español</span><span data-i18n="native">Nativo</span></div><div class="meter"><i style="width:100%"></i></div>
+          <div class="lang-row"><span data-i18n="en">Inglés</span><span>B2</span></div><div class="meter"><i style="width:72%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contacto">
+  <div class="marquee" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
+  <div class="wrap">
+    <div class="contact-grid">
+      <p data-i18n="contact_p">¿Tienes una campaña, una animación o una idea por resolver? Escríbeme y lo conversamos.</p>
+      <div class="links">
+        <a href="mailto:sergiocr9991@gmail.com">sergiocr9991@gmail.com <small data-i18n="l_mail">Correo</small></a>
+        <button type="button" data-copy="+57 305 7616657">+57 305 7616657 <small data-i18n="l_copy">Copiar</small></button>
+        <a href="https://www.linkedin.com/in/sergiocr99/" target="_blank" rel="noopener">LinkedIn <small>sergiocr99</small></a>
+        <a href="https://www.behance.net/Sergio_cr" target="_blank" rel="noopener">Behance <small>Sergio_cr</small></a>
+        <a href="https://www.youtube.com/@sergioramirez6791/videos" target="_blank" rel="noopener">YouTube <small>Motion reel</small></a>
+        <a href="https://sergiocr9991-beep.github.io/CV-Sergio-Coll/" target="_blank" rel="noopener" id="cvLink"><span data-i18n="l_cv">Hoja de vida</span> <small>PDF / web</small></a>
+      </div>
+    </div>
+    <div class="foot"><span>© 2026 Sergio Coll Ramírez</span><span data-i18n="foot">Bogotá, Colombia. Diseñado y animado por Sergio Coll.</span></div>
+  </div>
+  <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="m-card">
+    <div class="m-img"><img id="mImg" alt=""></div>
+    <div class="m-body">
+      <button class="m-close" id="mClose" aria-label="Cerrar">×</button>
+      <h3 id="mTitle"></h3>
+      <div class="type" id="mType"></div>
+      <p id="mDesc"></p>
+      <a class="btn fill" id="mUrl" href="#" target="_blank" rel="noopener" data-i18n="m_open">Abrir en Behance</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  sget(k){try{return sessionStorage.getItem(k)}catch(e){return null}},sset(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------------- Textos ES / EN ---------------- */
+const T = {
+ es:{
+  skip:"Saltar intro",nav_services:"Servicios",nav_work:"Proyectos",nav_exp:"Experiencia",nav_edu:"Formación",nav_cta:"Hablemos",
+  hero_role:"Diseñador gráfico y motion designer",hero_now:"Designer en ShowHeroes Group, remoto desde Bogotá",hero_cta1:"Ver proyectos",hero_cta2:"Contactar",
+  manifesto:'Diseño piezas que se mueven. <span class="tag m">motion</span> Publicidad digital, animación y formatos para pantallas de todos los tamaños, del móvil al televisor <span class="tag c">CTV</span> con una idea clara en cada cuadro.',
+  manifesto_sign:"Sergio Coll Ramírez, Bogotá",
+  svc_title:"Lo que hago",svc_lede:"Del concepto a la pieza final, adaptada a cada formato y canal. Pasa el cursor o desliza las tarjetas.",
+  s1_t:"Publicidad digital",s1_d:"Banners, rich media y piezas para campañas en web y redes.",s2_d:"Animación de marca, video social y piezas promocionales.",
+  s3_d:"Formatos para Connected TV y video online.",s4_t:"Formatos interactivos",s4_d:"Piezas publicitarias con interacción, en Google Web Designer.",
+  s5_t:"Redes y email",s5_d:"Contenido para social media, pauta y email marketing.",s6_t:"Branding e ilustración",s6_d:"Identidad visual, logotipos, póster e ilustración editorial.",
+  work_title:"Proyectos",work_lede:"Selección de Behance. Abre cada proyecto para ver el detalle.",more:"Ver todo en Behance",
+  p1_t:"Branding personal",p2_t:"Redes sociales y producto",p3_t:"Póster e ilustración, técnica mixta",p4_t:"Logotipo e identidad",p5_t:"Ilustración editorial infantil",
+  exp_title:"Experiencia",exp_lede:"Mi recorrido como una línea de tiempo de edición. Selecciona un clip para ver el detalle.",
+  edu_title:"Formación y herramientas",edu_h:"Educación",edu1_t:"Especialización en Diseño y Creación con Inteligencia Artificial",edu1_d:"Universidad Jorge Tadeo Lozano, 2026, en curso",
+  edu2_t:"Profesional en Diseño Gráfico",edu2_d:"Politécnico Grancolombiano, 2019 – 2023",tools_h:"Herramientas",lang_h:"Idiomas",es:"Español",en:"Inglés",native:"Nativo",
+  contact_p:"¿Tienes una campaña, una animación o una idea por resolver? Escríbeme y lo conversamos.",l_mail:"Correo",l_copy:"Copiar",l_cv:"Hoja de vida",
+  foot:"Bogotá, Colombia. Diseñado y animado por Sergio Coll.",m_open:"Abrir en Behance",copied:"Número copiado",today:"Hoy",
+  marquee:["Hablemos","Hablemos","Hablemos"],
+  months:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],present:"actualidad"
+ },
+ en:{
+  skip:"Skip intro",nav_services:"Services",nav_work:"Work",nav_exp:"Experience",nav_edu:"Education",nav_cta:"Let's talk",
+  hero_role:"Graphic designer and motion designer",hero_now:"Designer at ShowHeroes Group, remote from Bogotá",hero_cta1:"See work",hero_cta2:"Get in touch",
+  manifesto:'I design work that moves. <span class="tag m">motion</span> Digital advertising, animation and formats for screens of every size, from phones to the living-room TV <span class="tag c">CTV</span> with one clear idea in every frame.',
+  manifesto_sign:"Sergio Coll Ramírez, Bogotá",
+  svc_title:"What I do",svc_lede:"From concept to final asset, adapted to every format and channel. Hover or swipe through the cards.",
+  s1_t:"Digital advertising",s1_d:"Banners, rich media and campaign assets for web and social.",s2_d:"Brand animation, social video and promotional pieces.",
+  s3_d:"Formats for Connected TV and online video.",s4_t:"Interactive formats",s4_d:"Interactive ad units built in Google Web Designer.",
+  s5_t:"Social and email",s5_d:"Content for social media, paid media and email marketing.",s6_t:"Branding and illustration",s6_d:"Visual identity, logos, posters and editorial illustration.",
+  work_title:"Work",work_lede:"A selection from Behance. Open each project to see the details.",more:"See everything on Behance",
+  p1_t:"Personal branding",p2_t:"Social media and product",p3_t:"Poster and mixed-media illustration",p4_t:"Logo and identity",p5_t:"Children's editorial illustration",
+  exp_title:"Experience",exp_lede:"My career as an editing timeline. Select a clip to see the details.",
+  edu_title:"Education and tools",edu_h:"Education",edu1_t:"Specialization in Design and Creation with Artificial Intelligence",edu1_d:"Universidad Jorge Tadeo Lozano, 2026, in progress",
+  edu2_t:"Graphic Design Professional",edu2_d:"Politécnico Grancolombiano, 2019 – 2023",tools_h:"Tools",lang_h:"Languages",es:"Spanish",en:"English",native:"Native",
+  contact_p:"Have a campaign, an animation or an idea to solve? Write to me and let's talk.",l_mail:"Email",l_copy:"Copy",l_cv:"Résumé",
+  foot:"Bogotá, Colombia. Designed and animated by Sergio Coll.",m_open:"Open on Behance",copied:"Number copied",today:"Today",
+  marquee:["Let's talk","Let's talk","Let's talk"],
+  months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],present:"present"
+ }
+};
+
+/* Proyectos (descripciones del portafolio original) */
+const P = {
+ p1:{es:["Drumming Identity — Personal Branding","Identidad personal","Sistema visual inspirado en música, batería, energía y construcción de marca personal."],
+     en:["Drumming Identity — Personal Branding","Personal identity","Visual system inspired by music, drumming, energy and personal brand building."]},
+ p2:{es:["Social Media Carousels — Product Design","Social media y producto","Carruseles digitales para producto, pauta y comunicación comercial con jerarquía clara."],
+     en:["Social Media Carousels — Product Design","Social media and product","Digital carousels for product, paid media and commercial communication with a clear hierarchy."]},
+ p3:{es:["Poster & Illustration — Mixed Media","Póster y técnica mixta","Exploración visual con ilustración, textura, composición editorial y dirección gráfica."],
+     en:["Poster & Illustration — Mixed Media","Poster and mixed media","Visual exploration through illustration, texture, editorial composition and art direction."]},
+ p4:{es:["MOM Records — Logo Design & Branding","Logotipo e identidad","Diseño de logotipo e identidad visual para marca musical con síntesis formal y personalidad."],
+     en:["MOM Records — Logo Design & Branding","Logo and identity","Logo and visual identity for a music brand, with formal synthesis and personality."]},
+ p5:{es:["Children’s Story — La Máscara","Ilustración editorial","Proyecto narrativo infantil con personaje, composición, sensibilidad visual y lectura editorial."],
+     en:["Children’s Story — La Máscara","Editorial illustration","Children's narrative project with character design, composition and editorial reading."]}
+};
+
+/* Experiencia: meses desde ene 2019 = 0 */
+const M = (y,m)=> (y-2019)*12 + (m-1);
+const JOBS = [
+ {id:"sh",track:"v1",cls:"now",s:M(2026,11),e:null,co:"ShowHeroes Group",
+  es:{t:"Designer",loc:"Remoto desde Bogotá, Colombia",d:"Diseño de publicidad digital y motion graphics para Connected TV (CTV), Online Video (OLV) y formatos publicitarios interactivos."},
+  en:{t:"Designer",loc:"Remote from Bogotá, Colombia",d:"Digital advertising design and motion graphics for Connected TV (CTV), Online Video (OLV) and interactive ad formats."}},
+ {id:"d1",track:"v1",cls:"v",s:M(2025,1),e:M(2026,10),co:"D1 S.A.S.",
+  es:{t:"Diseñador gráfico y motion designer",loc:"Bogotá, Colombia",d:"Diseño y desarrollo de piezas gráficas, motion graphics y contenido audiovisual para canales digitales y comunicación interna. Producción de animaciones y videos para campañas promocionales, con coherencia visual, adaptación multiformato y alineación con lineamientos de marca."},
+  en:{t:"Graphic and motion designer",loc:"Bogotá, Colombia",d:"Design and production of graphic pieces, motion graphics and audiovisual content for digital channels and internal communication. Animations and videos for promotional campaigns, keeping visual consistency, multi-format adaptation and brand guidelines."}},
+ {id:"df",track:"v2",cls:"v2",s:M(2024,5),e:M(2025,1),co:"Dafiti",
+  es:{t:"Diseñador gráfico Jr",loc:"Bogotá, Colombia",d:"Desarrollo y adaptación de piezas gráficas, animadas y contenido audiovisual para redes sociales, campañas comerciales y email marketing, alineadas a lineamientos de marca y objetivos de comunicación digital."},
+  en:{t:"Junior graphic designer",loc:"Bogotá, Colombia",d:"Design and adaptation of static, animated and audiovisual content for social media, commercial campaigns and email marketing, aligned with brand guidelines and digital communication goals."}},
+ {id:"d1p",track:"v1",cls:"v",s:M(2023,8),e:M(2024,1),co:"D1 S.A.S.",
+  es:{t:"Practicante universitario",loc:"Bogotá, Colombia",d:"Apoyo en adaptación y producción de piezas gráficas, animaciones y contenido audiovisual para formatos digitales, redes sociales y comunicación interna, incluidos gráficos para campañas institucionales, fotografía y animaciones."},
+  en:{t:"University intern",loc:"Bogotá, Colombia",d:"Support in adapting and producing graphic pieces, animations and audiovisual content for digital formats, social media and internal communication, including institutional campaign graphics, photography and animation."}},
+ {id:"jtl",track:"a1",cls:"a",s:M(2026,1),e:M(2026,12),co:"Universidad Jorge Tadeo Lozano",edu:true,
+  es:{t:"Especialización en Diseño y Creación con IA",loc:"Bogotá, Colombia",d:"Formación en inteligencia artificial aplicada a procesos creativos, experiencias digitales e innovación en diseño."},
+  en:{t:"Specialization in Design and Creation with AI",loc:"Bogotá, Colombia",d:"Training in artificial intelligence applied to creative processes, digital experiences and design innovation."}},
+ {id:"poli",track:"a1",cls:"a",s:M(2019,1),e:M(2023,12),co:"Politécnico Grancolombiano",edu:true,
+  es:{t:"Profesional en Diseño Gráfico",loc:"Bogotá, Colombia",d:"Formación integral en comunicación visual, diseño digital, multimedia y editorial."},
+  en:{t:"Graphic Design Professional",loc:"Bogotá, Colombia",d:"Comprehensive training in visual communication, digital design, multimedia and editorial design."}}
+];
+const NOW = (()=>{const d=new Date();return M(d.getFullYear(),d.getMonth()+1)+d.getDate()/31})();
+const R0 = M(2023,6), R1 = Math.max(M(2027,1), Math.ceil(NOW)+2);
+
+let lang = store.get('scr-lang') || ((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+let selected = 'sh';
+
+function fmt(m){const y=2019+Math.floor(m/12);return T[lang].months[Math.floor(m)%12]+' '+y}
+function range(j){return fmt(j.s)+' – '+(j.e==null?T[lang].present:fmt(j.e))}
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n]; if(v!=null) el.textContent=v});
+  $$('[data-i18n-html]').forEach(el=>{el.innerHTML=T[lang][el.dataset.i18nHtml]});
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  $('#cvLink').href = lang==='es' ? 'https://sergiocr9991-beep.github.io/CV-Sergio-Coll/' : 'https://sergiocr9991-beep.github.io/CV-Sergio-Coll-English/';
+  $('#mClose').setAttribute('aria-label', lang==='es'?'Cerrar':'Close');
+  document.title = lang==='es' ? 'Sergio Coll Ramírez | Diseñador gráfico y motion designer' : 'Sergio Coll Ramírez | Graphic and motion designer';
+  splitManifesto(); buildMarquee(); buildEditor(); buildJobList(); showDetail(selected,false);
+}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;store.set('scr-lang',lang);applyLang()}));
+
+/* ---------------- Intro ---------------- */
+const intro=$('#intro');
+function endIntro(){intro.classList.add('done');document.body.classList.add('ready');store.sset('scr-intro','1')}
+if(RM || store.sget('scr-intro')){intro.style.display='none';document.body.classList.add('ready')}
+else{
+  const p=$('#sig'),L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+  const t0=performance.now(),dur=1700;
+  (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);p.style.strokeDashoffset=L*(1-e);
+    const f=Math.floor((t-t0)/1000*30);$('#introTc').textContent='00:00:'+String(Math.floor(f/30)).padStart(2,'0')+':'+String(f%30).padStart(2,'0');
+    if(k<1)requestAnimationFrame(step);else setTimeout(endIntro,350)})(t0);
+  $('#skip').addEventListener('click',endIntro);
+}
+
+/* ---------------- Hero: tarjetas flotantes 3D ---------------- */
+const stage=$('#stage');
+const FLY=[
+ {img:'assets/drumming-identity.png',x:-38,y:-26,z:-120,w:230,r:-8,m:[-30,-33]},
+ {img:'assets/mom-records.png',x:34,y:-30,z:40,w:200,r:6,m:[26,-36]},
+ {txt:'Motion',c:'m',x:-30,y:24,z:80,w:150,h:110,r:7,m:[-32,36]},
+ {img:'assets/perfil.jpg',x:37,y:20,z:-40,w:170,h:200,r:-5,m:[30,34]},
+ {img:'assets/poster-mixed-media.png',x:-44,y:2,z:-260,w:200,r:3,m:[-8,-40]},
+ {txt:'CTV',c:'c',x:44,y:-4,z:-200,w:120,h:90,r:-9,m:[40,-24]},
+ {img:'assets/social-carousels.png',x:12,y:-38,z:-320,w:200,r:-4,m:[6,-30]},
+ {img:'assets/la-mascara.png',x:-12,y:36,z:-180,w:190,r:5,m:[0,42]},
+ {txt:'OLV',c:'s',x:22,y:38,z:-60,w:110,h:84,r:10,m:[-40,26]}
+];
+const flies=FLY.map((f,i)=>{const d=document.createElement('div');d.className='fly'+(f.txt?' txt '+f.c:'');
+  d.style.width=f.w+'px';d.style.height=(f.h||Math.round(f.w*0.67))+'px';
+  if(f.img){const im=new Image();im.src=f.img;im.alt='';d.appendChild(im)}else d.textContent=f.txt;
+  stage.appendChild(d);return {el:d,...f,ph:i*1.3}});
+let mx=0,my=0,tx=0,ty=0,heroVisible=true,heroScroll=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-40)/60))},{passive:true});
+new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting},{threshold:0}).observe($('#inicio'));
+function heroLoop(t){
+  if(heroVisible){
+    tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
+    const small=innerWidth<760, sx=small?.42:1;
+    flies.forEach(f=>{
+      const depth=(f.z+400)/500;
+      const dx=Math.sin(t/2600+f.ph)*10, dy=Math.cos(t/3100+f.ph)*12;
+      const fx=small?f.m[0]:f.x, fy=small?f.m[1]:f.y;
+      const px=fx*innerWidth/100 - tx*60*depth + dx;
+      const py=fy*innerHeight/100 - ty*50*depth + dy - heroScroll*(0.4+depth*.5);
+      const z=f.z + heroScroll*.9;
+      f.el.style.transform=`translate(-50%,-50%) translate3d(${px}px,${py}px,${z}px) rotate(${f.r+Math.sin(t/4000+f.ph)*2}deg) scale(${sx})`;
+      f.el.style.opacity=Math.max(0,1-heroScroll/700);
+    });
+  }
+  if(!RM)requestAnimationFrame(heroLoop);
+}
+requestAnimationFrame(heroLoop);
+
+/* Scrub de la cabecera + timecode */
+function tc(sec){const f=Math.floor(sec*30);const h=Math.floor(f/108000),m=Math.floor(f/1800)%60,s=Math.floor(f/30)%60,fr=f%30;return [h,m,s,fr].map(n=>String(n).padStart(2,'0')).join(':')}
+
+/* ---------------- Manifiesto palabra a palabra ---------------- */
+let words=[];
+function splitManifesto(){
+  const el=$('#manifesto');
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const frag=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))frag.appendChild(document.createTextNode(w));else{const s=document.createElement('span');s.className='w';s.textContent=w;frag.appendChild(s)}});c.replaceWith(frag)}
+    else if(c.classList&&c.classList.contains('tag')){c.classList.add('w')}
+  })};
+  walk(el);words=[...el.querySelectorAll('.w')];onScroll();
+}
+
+/* ---------------- Servicios colgantes (péndulos) ---------------- */
+const hangs=$$('.hang'),rail=$('#rail');
+let pend=[],railVisible=false,lastX=null;
+function layoutHangs(){
+  if(innerWidth<760){pend=[];return}
+  const W=rail.clientWidth,n=hangs.length,slot=W/n;
+  pend=hangs.map((h,i)=>{const len=+h.dataset.len;h.querySelector('.str').style.height=len+'px';
+    const cw=Math.min(210,slot-14);h.style.width=cw+'px';h.style.left=(i*slot+(slot-cw)/2)+'px';
+    h.style.top=(-Math.tan(1.2*Math.PI/180)*(i*slot+slot/2-W/2))+'px';
+    return {el:h,a:(Math.random()-.5)*.08,v:0,len:len+120,cx:i*slot+slot/2}});
+}
+rail.addEventListener('pointermove',e=>{
+  if(!pend.length)return;const r=rail.getBoundingClientRect(),x=e.clientX-r.left;
+  const dx=lastX==null?0:x-lastX;lastX=x;
+  pend.forEach(p=>{const dist=Math.abs(x-p.cx);if(dist<140)p.v+=dx*0.0009*(1-dist/140)});
+});
+rail.addEventListener('pointerleave',()=>lastX=null);
+new IntersectionObserver(es=>{railVisible=es[0].isIntersecting},{threshold:0}).observe(rail);
+let lastT=performance.now();
+function pendLoop(t){
+  const dt=Math.min(32,t-lastT)/16.67;lastT=t;
+  if(railVisible&&pend.length){pend.forEach((p,i)=>{
+    const g=-0.0045*Math.sin(p.a)*(260/p.len);
+    p.v+=(g + Math.sin(t/1700+i)*0.00004)*dt; p.v*=Math.pow(0.985,dt); p.a+=p.v*dt;
+    p.a=Math.max(-.7,Math.min(.7,p.a)); p.el.style.transform=`rotate(${p.a}rad)`;})}
+  if(!RM)requestAnimationFrame(pendLoop);
+}
+requestAnimationFrame(pendLoop);
+
+/* ---------------- Proyectos: scroll horizontal fijado ---------------- */
+const pin=$('#workPin'),strip=$('#strip'),projs=$$('#strip .proj');
+function layoutWork(){
+  if(innerWidth<760){pin.style.removeProperty('--pin-h');strip.style.transform='';return}
+  const extra=strip.scrollWidth-innerWidth+80;
+  pin.style.setProperty('--pin-h',(innerHeight+Math.max(0,extra))+'px');
+}
+
+/* ---------------- Línea de tiempo ---------------- */
+const pct=m=>((Math.max(R0,Math.min(R1,m))-R0)/(R1-R0))*100;
+function buildEditor(){
+  const ru=$('#ruler');ru.innerHTML='';
+  for(let y=2024;y<=2019+Math.floor(R1/12);y++){const m=M(y,1);if(m>R1)break;const s=document.createElement('span');s.style.left=pct(m)+'%';s.textContent=y;ru.appendChild(s)}
+  $$('.lane').forEach(l=>l.innerHTML='');
+  JOBS.forEach(j=>{
+    const lane=$(`.lane[data-track="${j.track}"]`);const b=document.createElement('button');
+    const end=j.e==null?R1:j.e+1;
+    b.className='clip '+j.cls+(j.s<R0?' cut':'');b.style.left=pct(j.s)+'%';b.style.width=`calc(${pct(end)-pct(j.s)}% - 3px)`;
+    b.textContent=j.co;b.title=j.co+', '+j[lang].t+' ('+range(j)+')';b.dataset.id=j.id;b.setAttribute('aria-pressed',j.id===selected);
+    b.setAttribute('aria-label',j.co+', '+j[lang].t+', '+range(j));
+    b.addEventListener('click',()=>{selected=j.id;$$('.clip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.id===j.id));showDetail(j.id,true);movePlayhead(j.e==null?NOW:(j.s+j.e)/2)});
+    lane.appendChild(b);
+  });
+}
+function movePlayhead(m){
+  const lane=$('.lane'),tr=$('#tracks');if(!lane.clientWidth)return;
+  const x=lane.offsetLeft+lane.clientWidth*pct(m)/100;$('#playhead').style.left=x+'px';
+  const y=2019+Math.floor(m/12),mo=Math.floor(m)%12+1;$('#edTc').textContent=Math.abs(m-NOW)<.7?`${y}.${String(mo).padStart(2,'0')} · ${T[lang].today}`:`${y}.${String(mo).padStart(2,'0')}`;
+}
+function showDetail(id,anim){
+  const j=JOBS.find(x=>x.id===id),d=$('#detail');
+  d.innerHTML=`<div class="when ${anim?'fade':''}">${range(j)}<br>${j[lang].loc}</div><div class="${anim?'fade':''}"><h3>${j[lang].t}</h3><h4>${j.co}</h4><p>${j[lang].d}</p></div>`;
+}
+function buildJobList(){
+  $('#joblist').innerHTML=JOBS.filter(j=>!j.edu).map(j=>`<article><span class="when">${range(j)}</span><h3>${j[lang].t}</h3><h4>${j.co}, ${j[lang].loc}</h4><p>${j[lang].d}</p></article>`).join('');
+}
+let edDone=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!edDone){edDone=true;$('#editor').classList.add('in');movePlayhead(R0);setTimeout(()=>movePlayhead(NOW),400)}},{threshold:.35}).observe($('#editor'));
+
+/* ---------------- Marquesina ---------------- */
+function buildMarquee(){const h=T[lang].marquee.map(w=>`<span>${w}</span>`).join('');$('#mq1').innerHTML=h;$('#mq2').innerHTML=h}
+
+/* ---------------- Scroll global ---------------- */
+const navA=$$('.nav-links a'),secs=['servicios','proyectos','experiencia','formacion'].map(id=>document.getElementById(id));
+function onScroll(){
+  const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+  heroScroll=Math.min(y,900);
+  $('#scrubHead').style.left=(y/H*100)+'%';$('#tcLeft').textContent=tc(y/H*34);
+  if(words.length){const r=$('#manifesto').getBoundingClientRect();const k=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
+    const n=Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n||RM))}
+  if(innerWidth>=760){const r=pin.getBoundingClientRect(),max=pin.offsetHeight-innerHeight;const k=Math.min(1,Math.max(0,-r.top/max));
+    const dist=strip.scrollWidth-innerWidth+80;strip.style.transform=`translate3d(${-k*Math.max(0,dist)}px,0,0)`;
+    $('#workCount').textContent=String(Math.min(projs.length,1+Math.floor(k*projs.length))).padStart(2,'0')+' / '+String(projs.length).padStart(2,'0')}
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{layoutHangs();layoutWork();movePlayhead(edDone?NOW:R0);onScroll()});
+
+/* Mobile: contador del carrusel nativo */
+strip.addEventListener('scroll',()=>{if(innerWidth<760){const k=strip.scrollLeft/(strip.scrollWidth-strip.clientWidth||1);$('#workCount').textContent=String(1+Math.round(k*(projs.length-1))).padStart(2,'0')+' / '+String(projs.length).padStart(2,'0')}},{passive:true});
+
+/* Aparición de bloques */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* ---------------- Modal ---------------- */
+const modal=$('#modal');let lastFocus=null;
+projs.forEach(b=>b.addEventListener('click',()=>{const p=P[b.dataset.key][lang];lastFocus=b;
+  $('#mImg').src=b.dataset.img;$('#mImg').alt=p[0];$('#mTitle').textContent=p[0];$('#mType').textContent=p[1];$('#mDesc').textContent=p[2];$('#mUrl').href=b.dataset.url;
+  modal.classList.add('open');$('#mClose').focus()}));
+function closeModal(){modal.classList.remove('open');if(lastFocus)lastFocus.focus()}
+$('#mClose').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+
+/* Copiar teléfono */
+$$('[data-copy]').forEach(el=>el.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(el.dataset.copy);toast(T[lang].copied)}catch(e){location.href='tel:'+el.dataset.copy.replace(/\s/g,'')}}));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+
+/* Init */
+applyLang();layoutHangs();layoutWork();onScroll();
+if(document.fonts)document.fonts.ready.then(()=>{layoutWork();onScroll()});
+})();
+</script>
+</body>
+</html>
