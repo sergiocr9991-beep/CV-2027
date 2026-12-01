@@ -95,8 +95,8 @@ button{font:inherit;color:inherit}
 .hero:after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg));z-index:0;pointer-events:none}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:end}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,9.4vw,146px);line-height:.92;letter-spacing:-.05em;margin:0}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
-.hero h1 .t{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--ease);background:linear-gradient(100deg,#f3f4f7 0%,#f3f4f7 18%,#7cc4ff 30%,#2563eb 42%,#06b6d4 52%,#f3f4f7 64%,#f3f4f7 76%,#ff6a5c 86%,#f3f4f7 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow 12s linear infinite}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.12em}
+.hero h1 .t{display:inline-block;padding:0 .04em .18em 0;margin-bottom:-.18em;transform:translateY(110%);transition:transform 1.2s var(--ease);background:linear-gradient(100deg,#f3f4f7 0%,#f3f4f7 16%,#3b82f6 24%,#2563eb 32%,#06b6d4 40%,#f3f4f7 48%,#f3f4f7 62%,#e5322d 66%,#c8102e 74%,#e5322d 80%,#f3f4f7 84%,#f3f4f7 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow 12s linear infinite}
 .hero h1 .ln:nth-child(2) .t{transition-delay:.1s;animation-delay:-1.2s}
 .ready .hero h1 .t{transform:none}
 @keyframes flow{from{background-position:100% 0}to{background-position:-200% 0}}
@@ -303,7 +303,7 @@ section,footer{position:relative;scroll-margin-top:84px}
 .marquee{display:flex;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(72px,14vw,210px);letter-spacing:-.055em;line-height:1;user-select:none}
 .marquee div{display:flex;animation:mq 26s linear infinite;padding-right:.3em}
 .marquee span{padding-right:.3em}
-.marquee span:nth-child(even){-webkit-text-stroke:1.5px var(--blue-hi);color:transparent}
+.marquee span:nth-child(even){background:linear-gradient(100deg,#2d3591,#2563eb 40%,#06b6d4 70%,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
 @keyframes mq{to{transform:translateX(-100%)}}
 .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;padding:60px 0 70px}
 .contact-grid p{font-size:20px;color:var(--text-2);max-width:38ch;margin:0}
