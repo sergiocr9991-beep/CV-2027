@@ -209,8 +209,8 @@ section,footer{position:relative;scroll-margin-top:84px}
 .filterbar button:hover{border-color:var(--text-2)}
 .filterbar button[hidden]{display:none}
 
-.work-pin{height:var(--pin-h,240vh)}
-.work-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:70px}
+.work-pin{position:relative}
+.work-sticky{position:relative;padding:56px 0 24px}
 .work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
 .wchip{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,.14);border:1px solid var(--blue-hi);color:var(--text);padding:6px 10px 6px 12px;border-radius:8px;font-size:13px;cursor:pointer}
 .wchip:after{content:"×";font-size:16px;line-height:1;color:#9cc3ff}
@@ -218,7 +218,15 @@ section,footer{position:relative;scroll-margin-top:84px}
 .count{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
 .progress-line{height:1px;background:var(--line-2);margin-top:30px;position:relative}
 .progress-line i{position:absolute;left:0;top:-.5px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--red))}
-.strip{display:flex;gap:24px;padding-left:max(24px,calc((100vw - var(--max))/2));will-change:transform}
+.strip{display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:8px max(24px,calc((100vw - var(--max))/2)) 18px;scroll-padding-inline:max(24px,calc((100vw - var(--max))/2));cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.strip.drag .proj{pointer-events:none}
+.proj{scroll-snap-align:start}
+.navbtns{display:flex;gap:8px}
+.navbtns button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;font-size:18px;display:grid;place-items:center;transition:border-color .2s,background .2s,opacity .2s}
+.navbtns button:hover{border-color:var(--blue-hi);background:rgba(37,99,235,.12)}
+.navbtns button:disabled{opacity:.35;cursor:default;border-color:var(--line-2);background:none}
 .proj{flex:0 0 auto;width:min(420px,78vw);border:0;padding:0;background:none;text-align:left;cursor:pointer;text-decoration:none;color:var(--text);animation:projIn .7s var(--ease) both;animation-delay:calc(var(--k)*70ms)}
 @keyframes projIn{from{opacity:0;transform:translateY(30px) scale(.97)}}
 .proj .shot{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .6s var(--ease),border-color .3s}
@@ -303,7 +311,10 @@ section,footer{position:relative;scroll-margin-top:84px}
 .marquee{display:flex;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(72px,14vw,210px);letter-spacing:-.055em;line-height:1;user-select:none}
 .marquee div{display:flex;animation:mq 26s linear infinite;padding-right:.3em}
 .marquee span{padding-right:.3em}
-.marquee span:nth-child(even){background:linear-gradient(100deg,#2d3591,#2563eb 40%,#06b6d4 70%,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+.marquee span:nth-child(3n+1){background:linear-gradient(100deg,#2d3591,#2563eb 25%,#06b6d4 50%,#2563eb 75%,#2d3591);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow2 6s linear infinite}
+.marquee span:nth-child(3n+2){color:var(--text)}
+.marquee span:nth-child(3n){color:#e5322d;filter:url(#outlineRed)}
+@keyframes flow2{to{background-position:-200% 0}}
 @keyframes mq{to{transform:translateX(-100%)}}
 .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;padding:60px 0 70px}
 .contact-grid p{font-size:20px;color:var(--text-2);max-width:38ch;margin:0}
@@ -386,9 +397,9 @@ section,footer{position:relative;scroll-margin-top:84px}
   .hang .str,.hang .pin{display:none}
   .hang .card{margin-top:0;min-height:190px}
   .hang .card:hover,.hang.hot .card{transform:none}
-  .work-pin{height:auto!important}
-  .work-sticky{position:relative;height:auto;padding:40px 0 0}
-  .strip{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 10px;gap:16px}
+  .work-sticky{padding:40px 0 8px}
+  .navbtns{display:none}
+  .strip{padding:4px 18px 12px;gap:16px;scroll-padding-inline:18px}
   .proj{scroll-snap-align:center}
   .progress-line{margin-inline:18px}
   .editor{display:none}
@@ -418,6 +429,7 @@ section,footer{position:relative;scroll-margin-top:84px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <path id="firmaPath" fill-rule="evenodd" d="M599,22 592,15 582,11 578,11 573,9 566,9 559,7 535,6 534,5 507,5 506,4 456,4 455,5 444,4 443,5 428,5 427,6 417,6 416,7 400,7 390,9 377,9 369,11 358,11 350,13 341,13 340,14 304,18 298,20 280,22 275,24 269,24 264,26 258,26 252,28 245,28 241,30 234,30 228,32 225,32 223,30 225,17 221,16 218,22 217,31 214,34 192,37 183,40 184,43 200,41 206,39 213,39 214,38 216,40 216,46 215,47 215,84 216,85 216,104 218,112 218,121 217,122 207,101 193,82 184,73 173,65 167,62 159,60 154,60 142,64 129,76 124,84 119,96 119,100 117,105 117,117 123,133 131,144 142,155 163,170 230,207 235,212 228,216 188,232 156,247 149,249 147,251 134,256 119,264 117,264 61,294 25,319 10,334 5,342 4,346 5,354 11,359 16,359 17,360 33,359 49,355 83,342 85,340 97,336 104,332 142,317 149,313 154,312 166,306 178,302 185,298 201,292 218,283 220,283 239,272 250,264 258,256 263,247 264,234 260,225 252,215 254,213 331,182 336,179 346,176 351,173 393,157 421,144 423,141 420,139 420,135 424,121 424,116 427,107 427,103 429,99 431,87 439,61 439,57 441,53 448,25 450,12 453,10 464,10 466,13 460,25 452,49 447,70 445,73 445,77 441,87 441,91 432,119 428,135 428,140 426,144 426,153 422,165 416,173 372,206 355,222 355,227 357,229 363,229 395,216 398,216 402,214 405,215 405,219 403,222 401,231 399,234 390,262 386,270 384,278 378,292 378,295 376,298 376,307 380,308 384,302 386,293 405,244 410,229 410,226 414,217 414,214 419,209 423,209 437,205 443,205 448,203 456,203 462,201 475,201 484,199 545,199 546,200 557,200 558,201 590,201 591,202 614,201 613,199 588,194 564,193 563,192 530,192 529,191 473,192 472,193 464,193 463,194 455,194 454,195 436,197 422,201 419,200 426,177 434,168 443,162 510,108 553,77 581,55 591,45 597,37 597,35 599,33Z M256,232 257,236 256,244 252,251 245,258 224,272 202,283 49,346 26,352 15,352 12,350 12,345 16,339 30,325 43,315 76,294 122,270 124,270 139,262 150,258 177,245 234,222 241,218 245,218 251,224Z M415,185 411,200 408,204 385,211 379,214 377,213 413,184Z M412,93 414,95 414,106 407,119 400,125 397,122 397,113 402,103 409,96 409,94Z M441,12 439,25 437,29 435,41 433,45 430,60 428,64 422,88 420,89 416,85 406,85 402,87 397,93 396,100 390,113 387,113 378,117 363,128 343,140 320,150 308,153 298,153 295,152 289,146 288,143 288,130 291,120 296,110 311,90 327,74 343,62 359,54 368,51 382,52 384,50 384,47 379,43 368,43 360,45 344,52 331,60 313,75 302,87 289,105 283,117 279,131 279,143 283,153 290,159 299,162 316,161 319,159 323,159 336,154 364,139 388,121 390,122 391,127 393,130 396,132 403,132 407,130 413,124 414,125 414,141 412,143 406,144 397,148 394,148 352,165 347,166 342,169 293,188 247,208 243,208 228,198 180,172 159,159 147,150 136,139 127,125 124,110 125,109 126,98 132,85 136,79 144,71 150,68 157,67 158,68 163,68 174,74 194,93 203,105 215,132 220,136 224,133 224,114 223,113 222,85 221,84 221,48 222,47 222,39 224,37 257,32 263,30 269,30 275,28 281,28 287,26 294,26 300,24 322,22 329,20 339,20 346,18 356,18 365,16 398,14 399,13 425,12 426,11 440,11Z M593,24 594,28 591,35 574,52 512,97 434,159 433,158 460,59 472,25 474,12 476,10 535,11 536,12 559,13 560,14 578,16 590,21Z"/>
+    <filter id="outlineRed" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#e5322d"/><feComposite in2="o" operator="in"/></filter>
     <linearGradient id="ringGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset=".5" stop-color="#2563eb"/><stop offset="1" stop-color="#e5322d"/></linearGradient>
   </defs>
 </svg>
@@ -539,7 +551,7 @@ section,footer{position:relative;scroll-margin-top:84px}
       <div class="work-sticky">
         <div class="wrap work-head">
           <h2 class="kicker split" data-i18n="work_title" style="font-size:clamp(30px,3.6vw,46px)">Proyectos</h2>
-          <span style="display:flex;align-items:center;gap:14px"><button type="button" class="wchip" id="workFilter" hidden></button><span class="count" id="workCount">01 / 06</span></span>
+          <span style="display:flex;align-items:center;gap:14px"><button type="button" class="wchip" id="workFilter" hidden></button><span class="count" id="workCount">01 / 06</span><span class="navbtns"><button type="button" id="prevP" aria-label="Anterior">←</button><button type="button" id="nextP" aria-label="Siguiente">→</button></span></span>
         </div>
         <div class="strip" id="strip"></div>
         <div class="wrap progress-line"><i id="workBar"></i></div>
@@ -608,7 +620,7 @@ section,footer{position:relative;scroll-margin-top:84px}
         <a href="https://www.linkedin.com/in/sergiocr99/" target="_blank" rel="noopener">LinkedIn <small>sergiocr99</small></a>
         <a href="https://www.behance.net/Sergio_cr" target="_blank" rel="noopener">Behance <small>Sergio_cr</small></a>
         <a href="https://www.youtube.com/@sergioramirez6791/videos" target="_blank" rel="noopener">YouTube <small>Motion</small></a>
-        <a href="#" target="_blank" rel="noopener" id="cvLink"><span data-i18n="l_cv">Hoja de vida web</span> <small>CV</small></a>
+        <a href="#" download id="cvLink"><span data-i18n="l_cv">Descargar CV</span> <small>PDF</small></a>
       </div>
     </div>
     <div class="foot-row"><span>© 2026 Sergio Coll Ramírez</span><span data-i18n="foot"></span></div>
@@ -667,7 +679,7 @@ const T={
   ed_hint:"Clic en un clip para ver el detalle. En el pop-up usa <kbd>←</kbd> <kbd>→</kbd> para navegar.",
   edu_title:"Formación y herramientas",edu_h:"Educación",edu1_t:"Especialización en Diseño y Creación con Inteligencia Artificial",edu1_d:"Universidad Jorge Tadeo Lozano, en curso, 2026",
   edu2_t:"Profesional en Diseño Gráfico",edu2_d:"Politécnico Grancolombiano, 2019 a 2023",tools_h:"Herramientas",ai_tool:"IA aplicada al diseño",lang_h:"Idiomas",es:"Español",en:"Inglés",native:"Nativo",
-  contact_p:"¿Tienes una campaña, una animación o una idea por resolver? Escríbeme y lo conversamos.",l_mail:"Correo",l_copy:"Copiar",l_cv:"Hoja de vida web",
+  contact_p:"¿Tienes una campaña, una animación o una idea por resolver? Escríbeme y lo conversamos.",l_mail:"Correo",l_copy:"Copiar",l_cv:"Descargar CV",
   foot:"Bogotá, Colombia. Diseñado y animado por Sergio Coll.",m_open:"Abrir en Behance",copied:"Número copiado",today:"Hoy",
   marquee:["Hablemos","Hablemos","Hablemos"],close:"Cerrar",prev:"Anterior",next:"Siguiente",see:"Ver detalle",layer:"Capa",clips:"clips",
   months:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],present:"actualidad",
@@ -696,7 +708,7 @@ const T={
   ed_hint:"Click a clip to see the details. In the pop-up, use <kbd>←</kbd> <kbd>→</kbd> to navigate.",
   edu_title:"Education and tools",edu_h:"Education",edu1_t:"Postgraduate Specialization in Design and Creation with Artificial Intelligence",edu1_d:"Universidad Jorge Tadeo Lozano, in progress, 2026",
   edu2_t:"Professional in Graphic Design",edu2_d:"Politécnico Grancolombiano, 2019 to 2023",tools_h:"Tools",ai_tool:"AI-assisted design",lang_h:"Languages",es:"Spanish",en:"English",native:"Native",
-  contact_p:"Have a campaign, an animation or an idea to solve? Write to me and let's talk.",l_mail:"Email",l_copy:"Copy",l_cv:"Web résumé",
+  contact_p:"Have a campaign, an animation or an idea to solve? Write to me and let's talk.",l_mail:"Email",l_copy:"Copy",l_cv:"Download CV",
   foot:"Bogotá, Colombia. Designed and animated by Sergio Coll.",m_open:"Open on Behance",copied:"Number copied",today:"Today",
   marquee:["Let's talk","Let's talk","Let's talk"],close:"Close",prev:"Previous",next:"Next",see:"See details",layer:"Layer",clips:"clips",
   months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],present:"present",
@@ -775,14 +787,15 @@ function applyLang(){
   $$('[data-i18n-html]').forEach(el=>{el.innerHTML=t[el.dataset.i18nHtml]});
   $('#manifesto').innerHTML=t.manifesto;
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
-  $('#cvLink').href=t.cvweb;$('#cvPdf').href=t.cvpdf;$('#heroCv').href=t.cvpdf;$('#portraitImg').alt=t.portrait_alt;
+  $('#cvLink').href=t.cvpdf;$('#cvPdf').href=t.cvpdf;$('#heroCv').href=t.cvpdf;$('#portraitImg').alt=t.portrait_alt;
   $$('.x').forEach(b=>b.setAttribute('aria-label',t.close));
+  $('#prevP').setAttribute('aria-label',t.prev);$('#nextP').setAttribute('aria-label',t.next);
   try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch(e){}
   splitManifesto();buildMarquee();buildServices();buildStrip();buildEditor();buildJobList();tick();
   $$('.split').forEach(el=>{if(el.dataset.seen)el.classList.add('in');else splitIO.observe(el)});
   layoutHangs();layoutWork();onScroll();
 }
-$$('.lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang===lang)return;lang=b.dataset.lang;store.set('scr-lang',lang);applyLang()}));
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang===lang)return;lang=b.dataset.lang;store.set('scr-lang',lang);scrollTo({top:0,behavior:'auto'});playIntro();applyLang()}));
 
 /* ================= Intro: sello + firma (cada carga) ================= */
 const intro=$('#intro');let introAnims=[],introTimer=null;
@@ -857,8 +870,8 @@ function setFilter(k,jump){filter=k;
   hangs.forEach(h=>{const on=h.dataset.k===k;h.classList.toggle('sel',on);h.querySelector('.card').setAttribute('aria-pressed',on);
     const p=pend.find(x=>x.el===h);if(p&&on)p.v+=.02});
   buildStrip();updateFilterBar();layoutWork();
-  if(jump&&innerWidth>=760){const top=$('#workPin').getBoundingClientRect().top+scrollY;scrollTo({top:top+2,behavior:RM?'auto':'smooth'})}
-  else if(jump){$('#strip').scrollTo({left:0,behavior:'smooth'})}
+  strip.scrollLeft=0;
+  if(jump){const top=$('#workPin').getBoundingClientRect().top+scrollY-70;scrollTo({top,behavior:RM?'auto':'smooth'})}
   onScroll()}
 function updateFilterBar(){const t=T[lang];
   const wf=$('#workFilter');wf.hidden=!filter;if(filter){wf.textContent=t.svc[filter][0];wf.setAttribute('aria-label',t.all+': '+t.svc[filter][0])}
@@ -893,9 +906,22 @@ function buildStrip(){const t=T[lang],list=filter?svcProjects(filter):P;
    `<a class="proj reel" style="--k:${list.length}" href="${REEL}" target="_blank" rel="noopener"><div class="shot"><div><span class="play" aria-hidden="true"></span><strong>${t.reel_t}</strong><em>${t.reel_d}</em></div></div><h3>YouTube</h3><span>@sergioramirez6791</span></a>`+
    `<a class="proj more" style="--k:${list.length+1}" href="https://www.behance.net/Sergio_cr" target="_blank" rel="noopener"><div class="shot">${t.more}</div><h3>Behance</h3><span>behance.net/Sergio_cr</span></a>`;
   projs=$$('#strip .proj:not(.more):not(.reel)');projs.forEach(b=>b.addEventListener('click',()=>openProject(P[+b.dataset.i],b)));
-  strip.style.transform='';}
-function layoutWork(){if(innerWidth<760){pin.style.removeProperty('--pin-h');strip.style.transform='';return}
-  pin.style.setProperty('--pin-h',(innerHeight+Math.max(0,strip.scrollWidth-innerWidth+80))+'px')}
+  strip.setAttribute('tabindex','0');strip.setAttribute('aria-label',T[lang].work_title);}
+function layoutWork(){updateStrip()}
+function cardStep(){const c=strip.querySelector('.proj');return c?c.getBoundingClientRect().width+24:400}
+function updateStrip(){const max=Math.max(1,strip.scrollWidth-strip.clientWidth),k=Math.min(1,strip.scrollLeft/max);
+  $('#workBar').style.width=(k*100)+'%';
+  const n=projs.length||1,i=Math.min(n,1+Math.round(k*(n-1)));$('#workCount').textContent=String(i).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+  $('#prevP').disabled=strip.scrollLeft<4;$('#nextP').disabled=strip.scrollLeft>max-4}
+$('#prevP').addEventListener('click',()=>strip.scrollBy({left:-cardStep(),behavior:'smooth'}));
+$('#nextP').addEventListener('click',()=>strip.scrollBy({left:cardStep(),behavior:'smooth'}));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){strip.scrollBy({left:cardStep()});e.preventDefault()}if(e.key==='ArrowLeft'){strip.scrollBy({left:-cardStep()});e.preventDefault()}});
+/* arrastrar con el mouse */
+let dragX=null,dragL=0,moved=false;
+strip.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dragX=e.clientX;dragL=strip.scrollLeft;moved=false});
+addEventListener('pointermove',e=>{if(dragX==null)return;const dx=e.clientX-dragX;if(Math.abs(dx)>5&&!moved){moved=true;strip.classList.add('drag')}if(moved)strip.scrollLeft=dragL-dx});
+addEventListener('pointerup',()=>{if(dragX==null)return;dragX=null;if(moved){strip.classList.remove('drag');const st=cardStep();strip.scrollTo({left:Math.round(strip.scrollLeft/st)*st,behavior:'smooth'})}});
+strip.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 
 /* ================= Línea de tiempo ================= */
 const pct=m=>((Math.max(R0,Math.min(R1,m))-R0)/(R1-R0))*100;
@@ -969,15 +995,11 @@ function onScroll(){
   const y=scrollY,Hh=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   $('#scrubHead').style.left=(y/Hh*100)+'%';$('#tcLeft').textContent=tc(y/Hh*42);
   if(words.length){const r=$('#manifesto').getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3))),n=Math.round(k*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n||RM))}
-  const all=$$('#strip .proj');
-  if(innerWidth>=760&&all.length){const r=pin.getBoundingClientRect(),max=Math.max(1,pin.offsetHeight-innerHeight),k=Math.min(1,Math.max(0,-r.top/max)),dist=strip.scrollWidth-innerWidth+80;
-    strip.style.transform=`translate3d(${-k*Math.max(0,dist)}px,0,0)`;$('#workBar').style.width=(k*100)+'%';
-    $('#workCount').textContent=String(Math.min(projs.length,1+Math.floor(k*projs.length))).padStart(2,'0')+' / '+String(projs.length).padStart(2,'0')}
   let c='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=s.id});navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));
 }
 addEventListener('scroll',onScroll,{passive:true});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layoutHangs();layoutWork();movePlayhead(edDone?NOW:R0,true);onScroll()},120)});
-strip.addEventListener('scroll',()=>{if(innerWidth<760&&projs.length){const k=strip.scrollLeft/Math.max(1,strip.scrollWidth-strip.clientWidth);$('#workBar').style.width=(k*100)+'%';$('#workCount').textContent=String(1+Math.round(k*(projs.length-1))).padStart(2,'0')+' / '+String(projs.length).padStart(2,'0')}},{passive:true});
+strip.addEventListener('scroll',updateStrip,{passive:true});
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
