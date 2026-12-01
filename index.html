@@ -96,10 +96,10 @@ button{font:inherit;color:inherit}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:end}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,9.4vw,146px);line-height:.92;letter-spacing:-.05em;margin:0}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.12em}
-.hero h1 .t{display:inline-block;padding:0 .04em .18em 0;margin-bottom:-.18em;transform:translateY(110%);transition:transform 1.2s var(--ease);background:linear-gradient(100deg,#2563eb 0%,#06b6d4 9%,#3b82f6 17%,#e5322d 30%,#c8102e 38%,#2563eb 50%,#06b6d4 59%,#3b82f6 67%,#e5322d 80%,#c8102e 88%,#2563eb 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow 12s linear infinite}
+.hero h1 .t{display:inline-block;padding:0 .04em .18em 0;margin-bottom:-.18em;transform:translateY(110%);transition:transform 1.2s var(--ease);background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%),linear-gradient(100deg,#3b82f6 0%,#60a5fa 12%,#06b6d4 25%,#4f5bd5 38%,#3b82f6 50%,#60a5fa 62%,#06b6d4 75%,#4f5bd5 88%,#3b82f6 100%);background-size:250% 100%,200% 100%;background-repeat:no-repeat,repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow 9s linear infinite}
 .hero h1 .ln:nth-child(2) .t{transition-delay:.1s;animation-delay:-1.2s}
 .ready .hero h1 .t{transform:none}
-@keyframes flow{from{background-position:0% 0}to{background-position:100% 0}}
+@keyframes flow{0%{background-position:200% 0,0% 0}30%{background-position:-100% 0,30% 0}100%{background-position:-100% 0,100% 0}}
 .ch{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
 .ready .hero h1 .ch,.split.in .ch{transform:none}
 .hero .role{font-size:clamp(19px,2.1vw,26px);font-weight:400;letter-spacing:-.02em;color:var(--text-2);margin:26px 0 0;max-width:30ch}
