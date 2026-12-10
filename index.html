@@ -196,26 +196,36 @@ section,footer{position:relative;scroll-margin-top:84px}
 .about-actions{display:flex;gap:10px;flex-wrap:wrap}
 
 /* Servicios + proyectos */
-.rail{position:relative;margin-top:24px;height:330px}
-.rail:before{content:"";position:absolute;left:-4%;right:-4%;top:0;height:1px;background:var(--line-2)}
-.hang{position:absolute;top:0;width:200px;transform-origin:50% 0;will-change:transform;z-index:1}
-.hang.hot,.hang.sel{z-index:5}
-.hang .str{display:block;width:1px;margin:0 auto;background:var(--line-2);transition:background .3s,height .5s var(--spring)}
-.hang .pin{display:block;width:9px;height:9px;border-radius:50%;background:var(--text-2);margin:-1px auto 0;transition:background .3s}
-.hang .card{position:relative;overflow:hidden;width:100%;margin-top:-3px;padding:18px 18px 16px;border-radius:18px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line-2);color:var(--text);transform-origin:50% 0;transition:transform .45s var(--spring),border-color .3s,background .3s,box-shadow .45s}
-.hang .card:before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),rgba(59,130,246,.22),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.hang .card:hover:before{opacity:1}
-.hang .card>*{position:relative}
-.hang .card:hover,.hang.hot .card{transform:scale(1.07);border-color:var(--text-2);box-shadow:0 30px 50px -30px rgba(0,0,0,.8)}
-.hang.sel .card{background:linear-gradient(160deg,#16244d,var(--panel) 65%);border-color:var(--blue-hi);box-shadow:0 30px 60px -30px rgba(37,99,235,.7)}
-.hang.sel .str{background:var(--blue-hi)}.hang.sel .pin{background:var(--blue-hi)}
-.hang h3{font-family:var(--display);font-size:18.5px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
-.hang p{font-size:13.5px;line-height:1.45;margin:0;color:var(--text-2)}
-.hang .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
-.hang.sel .foot{color:#9cc3ff}
-.hang .foot b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1px solid var(--line-2);font-weight:500;transition:transform .3s,background .3s}
-.hang .card:hover .foot b,.hang.sel .foot b{background:var(--blue);border-color:var(--blue);color:#fff}
-
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.svc{--ac:59,130,246;position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(var(--ac),.10),var(--panel) 46%);border:1px solid var(--line-2);color:var(--text);transition:transform .5s var(--ease),border-color .3s,box-shadow .5s}
+.svc[data-k="ctv"]{--ac:59,130,246}.svc[data-k="ix"]{--ac:6,182,212}.svc[data-k="motion"]{--ac:229,50,45}.svc[data-k="brand"]{--ac:150,160,190}
+.svc:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(var(--ac),.22),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
+.svc:hover:before{opacity:1}
+.svc:hover{transform:translateY(-6px);border-color:rgba(var(--ac),.75);box-shadow:0 34px 60px -34px rgba(var(--ac),.65)}
+.svc.sel{border-color:rgb(var(--ac));box-shadow:0 0 0 1px rgb(var(--ac)),0 34px 60px -34px rgba(var(--ac),.75)}
+.svc-media{position:relative;overflow:hidden;height:150px;border-bottom:1px solid var(--line);background:radial-gradient(120% 90% at 50% 120%,rgba(var(--ac),.28),transparent 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px)}
+.svc-media img{position:absolute;top:50%;left:50%;width:46%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 30px -12px rgba(0,0,0,.85);transition:transform .6s var(--ease)}
+.svc-media img:nth-of-type(1){transform:translate(-50%,-50%) rotate(0deg);z-index:3}
+.svc-media img:nth-of-type(2){transform:translate(-92%,-44%) rotate(-7deg) scale(.86);z-index:2;filter:brightness(.7)}
+.svc-media img:nth-of-type(3){transform:translate(-8%,-44%) rotate(7deg) scale(.86);z-index:1;filter:brightness(.7)}
+.svc:hover .svc-media img:nth-of-type(1){transform:translate(-50%,-56%) scale(1.04)}
+.svc:hover .svc-media img:nth-of-type(2){transform:translate(-108%,-46%) rotate(-10deg) scale(.86)}
+.svc:hover .svc-media img:nth-of-type(3){transform:translate(8%,-46%) rotate(10deg) scale(.86)}
+.svc-num{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--text-2);z-index:4}
+.svc-ico{position:absolute;right:14px;top:12px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--ac),.16);border:1px solid rgba(var(--ac),.4);color:rgb(var(--ac));z-index:4}
+.svc-ico svg{width:16px;height:16px}
+.svc-body{display:flex;flex-direction:column;flex:1;padding:18px 18px 16px}
+.svc h3{font-family:var(--display);font-size:19.5px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+.svc p{font-size:13.8px;line-height:1.5;margin:0 0 14px;color:var(--text-2)}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.svc-tags li{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-2);border:1px solid var(--line-2);border-radius:999px;padding:4px 9px}
+.svc-foot{margin-top:auto;display:flex;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.svc-foot button,.svc-foot a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--text);transition:background .2s,border-color .2s,color .2s}
+.svc-foot button:hover,.svc.sel .svc-foot button{background:rgb(var(--ac));border-color:rgb(var(--ac));color:#fff}
+.svc[data-k="brand"] .svc-foot button:hover,.svc[data-k="brand"].sel .svc-foot button{color:#0b0c10}
+.svc-foot a:hover{border-color:rgba(var(--ac),.8);color:#fff}
+@media (max-width:1080px) and (min-width:761px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.svc-foot small{font-family:var(--mono);font-weight:400;font-size:11px;opacity:.8}
 .filterbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 0;min-height:44px}
 .filterbar .state{font-size:15px;color:var(--text-2)}
 .filterbar .state b{color:var(--text);font-weight:600}
@@ -230,26 +240,34 @@ section,footer{position:relative;scroll-margin-top:84px}
 .wchip:after{content:"×";font-size:16px;line-height:1;color:#9cc3ff}
 .wchip[hidden]{display:none}
 .count{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
-.progress-line{height:1px;background:var(--line-2);margin-top:30px;position:relative}
-.progress-line i{position:absolute;left:0;top:-.5px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--red))}
+.work-lede{margin:6px 0 0;color:var(--text-2);font-size:15px}
+.scroller{display:flex;align-items:center;gap:18px;margin-top:22px}
+.scroller .hint{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.scroller .hint svg{width:18px;height:18px;color:var(--blue-hi)}
+.sbar{position:relative;flex:1;height:28px;cursor:pointer;touch-action:none;outline:none}
+.sbar:before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:rgba(255,255,255,.08)}
+.sbar .fill{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0;pointer-events:none}
+.sbar .thumb{position:absolute;top:50%;height:10px;margin-top:-5px;min-width:48px;border-radius:999px;background:linear-gradient(90deg,#dfe7ff,#fff);box-shadow:0 0 0 4px rgba(59,130,246,.25),0 6px 16px rgba(0,0,0,.5);cursor:grab;transition:box-shadow .2s,transform .2s;display:grid;place-items:center}
+.sbar .thumb:after{content:"";width:14px;height:4px;background:repeating-linear-gradient(90deg,#9aa3b5 0 2px,transparent 2px 4px)}
+.sbar:hover .thumb,.sbar:focus-visible .thumb{box-shadow:0 0 0 6px rgba(59,130,246,.35),0 6px 16px rgba(0,0,0,.5)}
+.sbar.drag .thumb{cursor:grabbing;transform:scaleY(1.15)}
+.sbar:focus-visible{outline:2px solid var(--blue-hi);outline-offset:4px;border-radius:8px}
 .strip{display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:8px max(24px,calc((100vw - var(--max))/2)) 18px;scroll-padding-inline:max(24px,calc((100vw - var(--max))/2));cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .strip::-webkit-scrollbar{display:none}
+.strip.drag,.strip.sdrag{scroll-snap-type:none;scroll-behavior:auto}
 .strip.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .strip.drag .proj{pointer-events:none}
 .proj{scroll-snap-align:start}
-.navbtns{display:flex;gap:8px}
-.navbtns button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;font-size:18px;display:grid;place-items:center;transition:border-color .2s,background .2s,opacity .2s}
-.navbtns button:hover{border-color:var(--blue-hi);background:rgba(37,99,235,.12)}
-.navbtns button:disabled{opacity:.35;cursor:default;border-color:var(--line-2);background:none}
 .proj{flex:0 0 auto;width:min(420px,78vw);border:0;padding:0;background:none;text-align:left;cursor:pointer;text-decoration:none;color:var(--text);animation:projIn .7s var(--ease) both;animation-delay:calc(var(--k)*70ms)}
 @keyframes projIn{from{opacity:0;transform:translateY(30px) scale(.97)}}
 .proj .shot{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .6s var(--ease),border-color .3s}
-.proj .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s;filter:saturate(.92)}
+.proj .shot img{width:100%;height:100%;object-fit:cover;image-rendering:auto;transition:transform .8s var(--ease),filter .5s;filter:saturate(.92)}
 .proj .shot:after{content:attr(data-type);position:absolute;left:12px;top:12px;padding:6px 11px;border-radius:999px;background:rgba(12,14,20,.78);font-size:12px;color:var(--text-2);backdrop-filter:blur(6px)}
 .proj:hover .shot{transform:translateY(-6px);border-color:rgba(59,130,246,.65);box-shadow:0 30px 60px -30px rgba(37,99,235,.6)}
 .proj:hover .shot img{transform:scale(1.05);filter:saturate(1.05)}
 .proj h3{font-family:var(--display);font-size:20px;letter-spacing:-.02em;line-height:1.15;margin:16px 0 2px;font-weight:600}
 .proj span{color:var(--text-2);font-size:14.5px}
+.proj .shot b.demo-tag{position:absolute;font-weight:500;white-space:nowrap;line-height:1;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(6,182,212,.18);border:1px solid rgba(6,182,212,.55);color:#bff4ff;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(6px)}
 .proj.more .shot{display:grid;place-items:center;font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:-.02em;text-align:center;padding:20px;background:linear-gradient(160deg,#16244d,var(--panel) 65%)}
 .proj.more .shot:after{display:none}
 .proj.reel .shot{background:linear-gradient(160deg,#3a1414,var(--panel) 65%);display:grid;place-items:center;text-align:center;padding:24px}
@@ -405,17 +423,14 @@ section,footer{position:relative;scroll-margin-top:84px}
   .meta{grid-template-columns:1fr 1fr}
   .meta div:nth-child(2){border-right:0}
   .meta div:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line)}
-  .rail{height:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 18px;margin-inline:-18px}
-  .rail:before{display:none}
-  .hang{position:relative;left:auto!important;top:auto!important;flex:0 0 70%;scroll-snap-align:center;transform:none!important}
-  .hang .str,.hang .pin{display:none}
-  .hang .card{margin-top:0;min-height:190px}
-  .hang .card:hover,.hang.hot .card{transform:none}
+  .svc-grid{grid-template-columns:1fr;gap:14px;margin-top:24px}
+  .svc-media{height:130px}
+  .svc:hover{transform:none}
   .work-sticky{padding:40px 0 8px}
-  .navbtns{display:none}
   .strip{padding:4px 18px 12px;gap:16px;scroll-padding-inline:18px}
   .proj{scroll-snap-align:center}
-  .progress-line{margin-inline:18px}
+  .scroller{margin:16px 18px 0;gap:12px}
+  .scroller .hint span{display:none}
   .editor{display:none}
   .joblist{display:grid;gap:10px}
   .joblist button{display:grid;grid-template-columns:10px 1fr;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;color:var(--text)}
@@ -558,17 +573,21 @@ section,footer{position:relative;scroll-margin-top:84px}
       <div class="sec-head">
         <div><h2 class="kicker split" data-i18n="svc_title">Lo que hago</h2><p class="lede rv" data-i18n="svc_lede"></p></div>
       </div>
-      <div class="rail" id="rail"></div>
+      <div class="svc-grid" id="rail"></div>
       <div class="filterbar" id="filterbar"><span class="state" id="filterState"></span><button type="button" id="filterReset" hidden data-i18n="all">Ver todos</button></div>
     </div>
     <div class="work-pin" id="workPin">
       <div class="work-sticky">
         <div class="wrap work-head">
-          <h2 class="kicker split" data-i18n="work_title" style="font-size:clamp(30px,3.6vw,46px)">Proyectos</h2>
-          <span style="display:flex;align-items:center;gap:14px"><button type="button" class="wchip" id="workFilter" hidden></button><span class="count" id="workCount">01 / 06</span><span class="navbtns"><button type="button" id="prevP" aria-label="Anterior">←</button><button type="button" id="nextP" aria-label="Siguiente">→</button></span></span>
+          <div><h2 class="kicker split" data-i18n="work_title" style="font-size:clamp(30px,3.6vw,46px)">Proyectos</h2><p class="work-lede" data-i18n="work_lede"></p></div>
+          <span style="display:flex;align-items:center;gap:14px"><button type="button" class="wchip" id="workFilter" hidden></button></span>
         </div>
         <div class="strip" id="strip"></div>
-        <div class="wrap progress-line"><i id="workBar"></i></div>
+        <div class="wrap scroller">
+          <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span data-i18n="scroll_hint">Desliza para ver más</span></span>
+          <div class="sbar" id="sbar" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="fill" id="sfill"></i><span class="thumb" id="sthumb"></span></div>
+          <span class="count" id="workCount">01 / 07</span>
+        </div>
       </div>
     </div>
   </section>
@@ -649,7 +668,7 @@ section,footer{position:relative;scroll-margin-top:84px}
       <h3 id="mTitle"></h3>
       <div class="type" id="mType"></div>
       <p id="mDesc"></p>
-      <a class="btn pri" id="mUrl" href="#" target="_blank" rel="noopener" data-i18n="m_open">Abrir en Behance</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn pri" id="mUrl" href="#" target="_blank" rel="noopener" data-i18n="m_open">Abrir en Behance</a><a class="btn" id="mLive" href="#" hidden data-i18n="m_live">Ver demo en vivo</a></div>
     </div>
   </div>
 </div>
@@ -684,7 +703,7 @@ const T={
   about_p1:"<strong>Profesional en Diseño Gráfico</strong> con experiencia en diseño digital, motion graphics y comunicación visual para marcas. He participado en campañas omnicanal, publicidad de retail, contenido audiovisual y piezas para redes sociales, pauta digital y email marketing.",
   about_p2:"Actualmente trabajo como <strong>Designer en ShowHeroes Group</strong>, desarrollando soluciones creativas para Connected TV (CTV), Online Video (OLV) y publicidad interactiva. Combino diseño, narrativa visual y tecnología, e integro herramientas de inteligencia artificial en los procesos creativos.",
   cap1:"Conceptos visuales, marca y campañas.",cap2:"Animación, video y piezas publicitarias.",cap3:"Interfaces, jerarquía y usabilidad.",cap4:"Display, social media, pauta y email.",
-  svc_title:"Lo que hago",svc_lede:"Selecciona un servicio para ver los proyectos relacionados.",
+  svc_title:"Lo que hago",svc_lede:"Cuatro especialidades, cada una con su trabajo. Filtra los proyectos o abre la demo en vivo.",svc_see:"Ver proyectos",svc_live:"Demo en vivo",work_lede:"Selección actual, del más reciente al más antiguo.",scroll_hint:"Desliza para ver más",m_live:"Ver demo en vivo",scroll_label:"Desplazar proyectos",
   work_title:"Proyectos",more:"Ver todo en Behance",all:"Ver todos",
   state_all:"Mostrando <b>todos los proyectos</b>",state_f:"Mostrando <b>{s}</b>: {n}",proj1:"proyecto",projN:"proyectos",reel_t:"Motion reel",reel_d:"Piezas animadas en YouTube",
   f_projects:"proyectos",f_reel:"ver reel",
@@ -700,7 +719,7 @@ const T={
   title:"Sergio Coll Ramírez | Diseñador gráfico y motion designer",
   cvpdf:"assets/cv/Sergio-Coll-Ramirez-CV-ES.pdf",cvweb:"https://sergiocr9991-beep.github.io/CV-Sergio-Coll/",
   portrait_alt:"Retrato profesional de Sergio Coll Ramírez",
-  svc:{ads:["Publicidad digital","Banners, rich media y piezas para campañas en web y redes."],motion:["Motion graphics","Animación de marca, video social y piezas promocionales."],ctv:["CTV y OLV","Formatos para Connected TV y video online."],ix:["Formatos interactivos","Piezas publicitarias con interacción, en Google Web Designer."],social:["Redes y email","Contenido para social media, pauta y email marketing."],brand:["Branding e ilustración","Identidad visual, logotipos, carteles e ilustración editorial."]}
+  svc:{ctv:["CTV y video online","L-shapes, pre-roll y branded motion para Connected TV y OLV.",["L-shape","Pre-roll","OLV"]],ix:["Formatos interactivos","Rich media en HTML5 con interacción real: raspar, tocar y revelar.",["HTML5","Scratch","Google Web Designer"]],motion:["Motion y campañas","Animación de marca y piezas para televisión, redes y canales digitales.",["TV","Social","Motion graphics"]],brand:["Dirección de arte y branding","Identidad visual, fotomontaje y dirección de arte para producto y marca.",["Identidad","Fotomontaje","Logotipo"]]}
  },
  en:{
   skip:"Skip intro",nav_about:"About",nav_work:"Services and work",nav_exp:"Experience",nav_edu:"Education",nav_cta:"Let's talk",
@@ -713,7 +732,7 @@ const T={
   about_p1:"<strong>Professional in Graphic Design</strong> with experience in digital design, motion graphics, and visual communication for brands. I have worked on omnichannel campaigns, retail advertising, audiovisual content, social media assets, digital ads, and email marketing.",
   about_p2:"I currently work as a <strong>Designer at ShowHeroes Group</strong>, creating digital advertising solutions for Connected TV (CTV), Online Video (OLV), and interactive formats. I combine design, visual storytelling, and technology, integrating artificial intelligence tools into creative workflows.",
   cap1:"Visual concepts, branding, and campaigns.",cap2:"Animation, video, and advertising assets.",cap3:"Interfaces, hierarchy, and usability.",cap4:"Display ads, social media, paid media, and email.",
-  svc_title:"What I do",svc_lede:"Select a service to see the related projects.",
+  svc_title:"What I do",svc_lede:"Four specialties, each backed by real work. Filter the projects or open the live demo.",svc_see:"See projects",svc_live:"Live demo",work_lede:"Current selection, newest first.",scroll_hint:"Slide to see more",m_live:"See live demo",scroll_label:"Scroll projects",
   work_title:"Projects",more:"See everything on Behance",all:"Show all",
   state_all:"Showing <b>all projects</b>",state_f:"Showing <b>{s}</b>: {n}",proj1:"project",projN:"projects",reel_t:"Motion reel",reel_d:"Animated work on YouTube",
   f_projects:"projects",f_reel:"see reel",
@@ -729,33 +748,38 @@ const T={
   title:"Sergio Coll Ramírez | Graphic designer and motion designer",
   cvpdf:"assets/cv/Sergio-Coll-Ramirez-CV-EN.pdf",cvweb:"https://sergiocr9991-beep.github.io/CV-Sergio-Coll/en/",
   portrait_alt:"Professional portrait of Sergio Coll Ramírez",
-  svc:{ads:["Digital advertising","Banners, rich media and campaign assets for web and social."],motion:["Motion graphics","Brand animation, social video and promotional pieces."],ctv:["CTV and OLV","Formats for Connected TV and online video."],ix:["Interactive formats","Interactive ad units built in Google Web Designer."],social:["Social and email","Content for social media, paid media and email marketing."],brand:["Branding and illustration","Visual identity, logos, posters and editorial illustration."]}
+  svc:{ctv:["CTV and online video","L-shapes, pre-roll and branded motion for Connected TV and OLV.",["L-shape","Pre-roll","OLV"]],ix:["Interactive formats","HTML5 rich media with real interaction: scratch, tap and reveal.",["HTML5","Scratch","Google Web Designer"]],motion:["Motion and campaigns","Brand animation and assets for television, social and digital channels.",["TV","Social","Motion graphics"]],brand:["Art direction and branding","Visual identity, photo compositing and art direction for products and brands.",["Identity","Compositing","Logo"]]}
  }
 };
-const SVC_ORDER=['ads','motion','ctv','ix','social','brand'];
-const SVC_LEN={ads:30,motion:80,ctv:45,ix:95,social:35,brand:70};
+const SVC_ORDER=['ctv','ix','motion','brand'];
+const SVC_LEAD={ctv:['cn','sr'],ix:['sc'],motion:['d1','bs','dr'],brand:['mr','bs','dr']};
+const SVC_LIVE={ctv:'formatos/#cuarteto-v1',ix:'formatos/#poker-scratch'};
+const SVC_ICO={ctv:'<path d="M3 5h18v11H3zM8 20h8"/><path d="M10 9v4l3.5-2z" fill="currentColor" stroke="none"/>',ix:'<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v3.5A5.5 5.5 0 0 1 12.5 20h-1A5.5 5.5 0 0 1 6 14.5V12a1.5 1.5 0 0 1 3 0"/>',motion:'<path d="M4 17c3-9 6-9 8-5s5 4 8-5"/><circle cx="4" cy="17" r="1.6" fill="currentColor"/><circle cx="20" cy="7" r="1.6" fill="currentColor"/>',brand:'<path d="M12 3l2.6 5.6L20 9.4l-4 4 1 5.6-5-2.8-5 2.8 1-5.6-4-4 5.4-.8z"/>'};
 const REEL='https://www.youtube.com/@sergioramirez6791/videos';
 
 /* Proyectos (textos del CV publicado) y servicios relacionados */
 const P=[
- {k:'d1',img:'assets/projects/d1-retail.png',url:'https://www.behance.net/gallery/251222799/D1-Retail-Campaigns-Motion-Design',svc:['ads','motion','social'],
+ {k:'sr',img:'assets/projects/showreel-2027.jpg',url:'https://www.behance.net/gallery/259375111/Showreel-2027',svc:['ctv','motion'],
+  es:['Showreel 2027','Motion reel · 30 s','Recorrido de 30 segundos por mi trabajo en motion graphics, publicidad digital, Connected TV y video online.'],
+  en:['Showreel 2027','Motion reel · 30 s','A 30-second overview of my work in motion graphics, digital advertising, Connected TV and online video.']},
+ {k:'cn',img:'assets/projects/cuarteto-de-nos.jpg',url:'https://www.behance.net/gallery/259766879/Cuarteto-de-Nos-CTV-L-shape-Branded-Motion',live:'formatos/#cuarteto-v1',svc:['ctv','motion'],
+  es:['Cuarteto de Nos','CTV L-shape · 2 versiones','Branded motion para Connected TV en dos versiones con lenguajes visuales opuestos. El video se integra a un marco de marca con ticker y CTA clicable.'],
+  en:['Cuarteto de Nos','CTV L-shape · 2 versions','Branded motion for Connected TV in two versions with opposite visual languages. The video settles into a branded frame with a ticker and a clickable CTA.']},
+ {k:'sc',img:'assets/projects/scratch-to-reveal.jpg',url:'https://www.behance.net/gallery/259767207/Scratch-to-Reveal-Rich-Media-Ads-for-Poker-Tesla',live:'formatos/#poker-scratch',svc:['ix'],
+  es:['Scratch to Reveal','Rich media · Poker y Tesla','Dos formatos interactivos de raspar en HTML5: el gesto revela el key visual y activa el CTA. Funcionan en escritorio y móvil.'],
+  en:['Scratch to Reveal','Rich media · Poker and Tesla','Two HTML5 scratch-to-reveal formats: the gesture uncovers the key visual and activates the CTA. They work on desktop and mobile.']},
+ {k:'d1',img:'assets/projects/d1-retail.png',url:'https://www.behance.net/gallery/251222799/D1-Retail-Campaigns-Motion-Design',svc:['motion'],
   es:['Campañas para D1','Campañas y motion graphics','Selección de campañas, contenidos promocionales y piezas audiovisuales desarrolladas para Tiendas D1 en televisión, redes sociales y canales digitales.'],
   en:['Campaigns for D1','Retail and motion design','A selection of campaigns, promotional content, and audiovisual assets created for Tiendas D1 across television, social media, and digital channels.']},
- {k:'bs',img:'assets/projects/black-steel.png',url:'https://www.behance.net/gallery/251220543/Black-Steel-Art-Direction-Motion-Design',svc:['motion'],
+ {k:'bs',img:'assets/projects/black-steel.png',url:'https://www.behance.net/gallery/251220543/Black-Steel-Art-Direction-Motion-Design',svc:['motion','brand'],
   es:['Black Steel','Dirección de arte y motion','Proyecto conceptual de dirección de arte, fotomontaje y motion design que transforma una fotografía de producto en una pieza visual de estética premium.'],
   en:['Black Steel','Art direction and motion','A conceptual art direction, photo-compositing, and motion design project transforming product photography into a premium visual composition.']},
- {k:'dr',img:'assets/projects/drumming-identity.png',url:'https://www.behance.net/gallery/219244189/Drumming-Identity-Personal-Branding',svc:['brand'],
-  es:['Drumming Identity','Identidad personal','Sistema visual inspirado en música, batería, energía y construcción de marca personal.'],
-  en:['Drumming Identity','Personal identity','A visual identity inspired by music, drums, energy, and personal branding.']},
- {k:'po',img:'assets/projects/poster-illustration.png',url:'https://www.behance.net/gallery/218901535/Poster-Illustration-Mixed-Media',svc:['brand'],
-  es:['Carteles e ilustración','Ilustración y técnica mixta','Exploración visual con ilustración, textura, composición editorial y dirección gráfica.'],
-  en:['Posters and illustration','Mixed media illustration','An exploration of illustration, textures, editorial composition, and visual direction.']},
+ {k:'dr',img:'assets/projects/drumming-identity.png',url:'https://www.behance.net/gallery/219244189/Drumming-Identity-Personal-Branding',svc:['brand','motion'],
+  es:['Drumming Identity','Identidad personal y motion','Sistema visual animado inspirado en música, batería, energía y construcción de marca personal.'],
+  en:['Drumming Identity','Personal identity and motion','An animated visual identity inspired by music, drums, energy, and personal branding.']},
  {k:'mr',img:'assets/projects/mom-records.png',url:'https://www.behance.net/gallery/185901455/MOM-Records-Logo-Design-Branding',svc:['brand'],
   es:['MOM Records','Identidad visual','Diseño de logotipo e identidad visual para marca musical con síntesis formal y personalidad.'],
-  en:['MOM Records','Visual identity','Logo and visual identity design for a music brand with a distinctive visual character.']},
- {k:'lm',img:'assets/projects/la-mascara.png',url:'https://www.behance.net/gallery/172022737/Childrens-Story-La-Mascara-Illustration',svc:['brand'],
-  es:['La Máscara','Ilustración editorial','Proyecto narrativo infantil con personaje, composición, sensibilidad visual y lectura editorial.'],
-  en:['La Máscara','Editorial illustration','A children’s narrative project featuring character development, composition, and editorial illustration.']}
+  en:['MOM Records','Visual identity','Logo and visual identity design for a music brand with a distinctive visual character.']}
 ];
 
 /* Experiencia (meses desde ene 2019 = 0) */
@@ -803,7 +827,7 @@ function applyLang(){
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   $('#cvLink').href=t.cvpdf;$('#cvPdf').href=t.cvpdf;$('#heroCv').href=t.cvpdf;$('#portraitImg').alt=t.portrait_alt;
   $$('.x').forEach(b=>b.setAttribute('aria-label',t.close));
-  $('#prevP').setAttribute('aria-label',t.prev);$('#nextP').setAttribute('aria-label',t.next);
+  $('#sbar').setAttribute('aria-label',t.scroll_label);
   try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch(e){}
   splitManifesto();buildMarquee();buildServices();buildStrip();buildEditor();buildJobList();tick();
   $$('.split').forEach(el=>{if(el.dataset.seen)el.classList.add('in');else splitIO.observe(el)});
@@ -867,22 +891,23 @@ function splitManifesto(){const el=$('#manifesto');
   words=[...el.querySelectorAll('.w')]}
 
 /* ================= Servicios colgantes (filtran proyectos) ================= */
-const rail=$('#rail');let hangs=[],pend=[],railVisible=false,lastX=null;
+const rail=$('#rail');let hangs=[];
 function svcProjects(k){return P.filter(p=>p.svc.includes(k))}
-function buildServices(){
-  rail.innerHTML=SVC_ORDER.map(k=>{const [t,d]=T[lang].svc[k],n=svcProjects(k).length;
-    const foot=n?`<span>${n} ${n===1?T[lang].proj1:T[lang].projN}</span><b aria-hidden="true">+</b>`:`<span>${T[lang].f_reel}</span><b aria-hidden="true">↗</b>`;
-    return `<div class="hang${filter===k?' sel':''}" data-k="${k}" data-len="${SVC_LEN[k]}"><span class="str"></span><span class="pin"></span><button type="button" class="card" aria-pressed="${filter===k}"><div><h3>${t}</h3><p>${d}</p></div><div class="foot">${foot}</div></button></div>`}).join('');
-  hangs=$$('.hang');
-  hangs.forEach(h=>{const c=h.querySelector('.card');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
-  hangs.forEach(h=>h.querySelector('.card').addEventListener('click',()=>{
-    const k=h.dataset.k;if(!svcProjects(k).length){window.open(REEL,'_blank','noopener');return}
-    setFilter(filter===k?null:k,true)}));
+function withLang(u){return u.replace('/#','/?lang='+lang+'#')}
+function buildServices(){const t=T[lang];
+  rail.innerHTML=SVC_ORDER.map((k,i)=>{const [ti,d,tags]=t.svc[k],list=svcProjects(k),n=list.length;
+    const lead=SVC_LEAD[k].map(x=>P.find(p=>p.k===x)).filter(Boolean);const imgs=lead.slice(0,3).map(p=>`<img src="${p.img}" alt="" loading="lazy" decoding="async">`).join('');
+    const live=SVC_LIVE[k]?`<a href="${withLang(SVC_LIVE[k])}">${t.svc_live} <span aria-hidden="true">↗</span></a>`:'';
+    return `<article class="svc${filter===k?' sel':''}" data-k="${k}"><div class="svc-media" aria-hidden="true"><span class="svc-num">${String(i+1).padStart(2,'0')}</span><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${SVC_ICO[k]}</svg></span>${imgs}</div>
+      <div class="svc-body"><h3>${ti}</h3><p>${d}</p><ul class="svc-tags">${tags.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="svc-foot"><button type="button" aria-pressed="${filter===k}">${t.svc_see} <small>${n}</small></button>${live}</div></div></article>`}).join('');
+  hangs=$$('.svc');
+  hangs.forEach(h=>{h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',(e.clientX-r.left)+'px');h.style.setProperty('--my',(e.clientY-r.top)+'px')});
+    h.querySelector('button').addEventListener('click',()=>{const k=h.dataset.k;setFilter(filter===k?null:k,true)})});
   updateFilterBar();
 }
 function setFilter(k,jump){filter=k;
-  hangs.forEach(h=>{const on=h.dataset.k===k;h.classList.toggle('sel',on);h.querySelector('.card').setAttribute('aria-pressed',on);
-    const p=pend.find(x=>x.el===h);if(p&&on)p.v+=.02});
+  hangs.forEach(h=>{const on=h.dataset.k===k;h.classList.toggle('sel',on);h.querySelector('button').setAttribute('aria-pressed',on)});
   buildStrip();updateFilterBar();layoutWork();
   strip.scrollLeft=0;
   if(jump){const top=$('#workPin').getBoundingClientRect().top+scrollY-70;scrollTo({top,behavior:RM?'auto':'smooth'})}
@@ -893,42 +918,42 @@ function updateFilterBar(){const t=T[lang];
   const n=svcProjects(filter).length;$('#filterState').innerHTML=t.state_f.replace('{s}',t.svc[filter][0]).replace('{n}',n+' '+(n===1?t.proj1:t.projN));$('#filterReset').hidden=false}
 $('#filterReset').addEventListener('click',()=>setFilter(null,false));
 $('#workFilter').addEventListener('click',()=>setFilter(null,false));
-function layoutHangs(){
-  if(innerWidth<760){pend=[];hangs.forEach(h=>{h.style.width='';h.style.left='';h.style.top='';h.querySelector('.str').style.height=''});return}
-  const W=rail.clientWidth,n=hangs.length,slot=W/n;
-  pend=hangs.map((h,i)=>{const len=+h.dataset.len;h.querySelector('.str').style.height=len+'px';
-    const cw=Math.min(196,slot-18);h.style.width=cw+'px';h.style.left=(i*slot+(slot-cw)/2)+'px';h.style.top='0px';
-    const o={el:h,a:(Math.random()-.5)*.04,v:0,len:len+110,cx:i*slot+slot/2,hot:false};
-    h.onpointerenter=()=>{o.hot=true;h.classList.add('hot')};h.onpointerleave=()=>{o.hot=false;h.classList.remove('hot')};return o});
-}
-rail.addEventListener('pointermove',e=>{if(!pend.length)return;const r=rail.getBoundingClientRect(),x=e.clientX-r.left,dx=lastX==null?0:x-lastX;lastX=x;
-  pend.forEach(p=>{const dist=Math.abs(x-p.cx);if(dist<150&&!p.hot)p.v+=dx*.0003*(1-dist/150)})});
-rail.addEventListener('pointerleave',()=>lastX=null);
-new IntersectionObserver(es=>{railVisible=es[0].isIntersecting},{threshold:0}).observe(rail);
-let lastT=performance.now();
-(function pendLoop(t){t=t||performance.now();const dt=Math.min(32,t-lastT)/16.67;lastT=t;
-  if(railVisible&&pend.length){pend.forEach((p,i)=>{
-    if(p.hot){p.a+=(0-p.a)*.18;p.v=0}
-    else{p.v+=(-0.0045*Math.sin(p.a)*(260/p.len)+(RM?0:Math.sin(t/2100+i)*0.000015))*dt;p.v*=Math.pow(.975,dt);p.a+=p.v*dt;p.a=Math.max(-.16,Math.min(.16,p.a))}
-    p.el.style.transform=`rotate(${p.a}rad)`})}
-  requestAnimationFrame(pendLoop)})();
+function layoutHangs(){}
 
 /* ================= Proyectos ================= */
 const pin=$('#workPin'),strip=$('#strip');let projs=[];
 function buildStrip(){const t=T[lang],list=filter?svcProjects(filter):P;
-  strip.innerHTML=list.map((p,i)=>`<button class="proj" style="--k:${i}" data-i="${P.indexOf(p)}"><div class="shot" data-type="${p[lang][1]}"><img src="${p.img}" alt="${p[lang][0]}" loading="lazy" decoding="async"></div><h3>${p[lang][0]}</h3><span>${p[lang][1]}</span></button>`).join('')+
-   `<a class="proj reel" style="--k:${list.length}" href="${REEL}" target="_blank" rel="noopener"><div class="shot"><div><span class="play" aria-hidden="true"></span><strong>${t.reel_t}</strong><em>${t.reel_d}</em></div></div><h3>YouTube</h3><span>@sergioramirez6791</span></a>`+
-   `<a class="proj more" style="--k:${list.length+1}" href="https://www.behance.net/Sergio_cr" target="_blank" rel="noopener"><div class="shot">${t.more}</div><h3>Behance</h3><span>behance.net/Sergio_cr</span></a>`;
-  projs=$$('#strip .proj:not(.more):not(.reel)');projs.forEach(b=>b.addEventListener('click',()=>openProject(P[+b.dataset.i],b)));
+  strip.innerHTML=list.map((p,i)=>`<button class="proj" style="--k:${i}" data-i="${P.indexOf(p)}"><div class="shot" data-type="${p[lang][1]}"><img src="${p.img}" alt="${p[lang][0]}" loading="lazy" decoding="async">${p.live?`<b class="demo-tag">${t.svc_live}</b>`:''}</div><h3>${p[lang][0]}</h3><span>${p[lang][1]}</span></button>`).join('')+
+   `<a class="proj more" style="--k:${list.length}" href="https://www.behance.net/Sergio_cr" target="_blank" rel="noopener"><div class="shot">${t.more}</div><h3>Behance</h3><span>behance.net/Sergio_cr</span></a>`;
+  projs=$$('#strip .proj:not(.more)');projs.forEach(b=>b.addEventListener('click',()=>openProject(P[+b.dataset.i],b)));
   strip.setAttribute('tabindex','0');strip.setAttribute('aria-label',T[lang].work_title);}
 function layoutWork(){updateStrip()}
 function cardStep(){const c=strip.querySelector('.proj');return c?c.getBoundingClientRect().width+24:400}
-function updateStrip(){const max=Math.max(1,strip.scrollWidth-strip.clientWidth),k=Math.min(1,strip.scrollLeft/max);
-  $('#workBar').style.width=(k*100)+'%';
-  const n=projs.length||1,i=Math.min(n,1+Math.round(k*(n-1)));$('#workCount').textContent=String(i).padStart(2,'0')+' / '+String(n).padStart(2,'0');
-  $('#prevP').disabled=strip.scrollLeft<4;$('#nextP').disabled=strip.scrollLeft>max-4}
-$('#prevP').addEventListener('click',()=>strip.scrollBy({left:-cardStep(),behavior:'smooth'}));
-$('#nextP').addEventListener('click',()=>strip.scrollBy({left:cardStep(),behavior:'smooth'}));
+const sbar=$('#sbar'),sthumb=$('#sthumb'),sfill=$('#sfill');
+function updateStrip(){const max=Math.max(1,strip.scrollWidth-strip.clientWidth),k=Math.min(1,Math.max(0,strip.scrollLeft/max));
+  const W=sbar.clientWidth,ratio=Math.min(1,strip.clientWidth/Math.max(1,strip.scrollWidth)),tw=Math.max(48,W*ratio);
+  sthumb.style.width=tw+'px';sthumb.style.left=((W-tw)*k)+'px';sfill.style.width=((W-tw)*k+tw/2)+'px';
+  sbar.setAttribute('aria-valuenow',Math.round(k*100));
+  const items=projs,n=items.length||1;let i=1;const sl=strip.getBoundingClientRect().left;
+  items.forEach((c,j)=>{if(c.getBoundingClientRect().left-sl<strip.clientWidth*.5)i=j+1});
+  if(k>.995)i=n;
+  $('#workCount').textContent=String(i).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+  sbar.parentElement.style.visibility=strip.scrollWidth<=strip.clientWidth+4?'hidden':''}
+let sdrag=null;
+function scrollToRatio(x,grab){const r=sbar.getBoundingClientRect(),tw=sthumb.offsetWidth,max=strip.scrollWidth-strip.clientWidth;
+  const k=Math.min(1,Math.max(0,(x-r.left-grab)/Math.max(1,r.width-tw)));strip.scrollLeft=k*max}
+sbar.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();sbar.setPointerCapture(e.pointerId);
+  const tr=sthumb.getBoundingClientRect();const onThumb=e.clientX>=tr.left&&e.clientX<=tr.right;
+  sdrag={grab:onThumb?e.clientX-tr.left:tr.width/2};sbar.classList.add('drag');strip.classList.add('sdrag');scrollToRatio(e.clientX,sdrag.grab)});
+sbar.addEventListener('pointermove',e=>{if(sdrag)scrollToRatio(e.clientX,sdrag.grab)});
+function endS(){if(!sdrag)return;sdrag=null;sbar.classList.remove('drag');strip.classList.remove('sdrag');const st=cardStep();strip.scrollTo({left:Math.round(strip.scrollLeft/st)*st,behavior:'smooth'})}
+sbar.addEventListener('pointerup',endS);sbar.addEventListener('pointercancel',endS);
+sbar.addEventListener('keydown',e=>{const st=cardStep();
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){strip.scrollBy({left:st,behavior:'smooth'});e.preventDefault()}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){strip.scrollBy({left:-st,behavior:'smooth'});e.preventDefault()}
+  if(e.key==='Home'){strip.scrollTo({left:0,behavior:'smooth'});e.preventDefault()}
+  if(e.key==='End'){strip.scrollTo({left:strip.scrollWidth,behavior:'smooth'});e.preventDefault()}});
+strip.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;},{passive:true});
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){strip.scrollBy({left:cardStep()});e.preventDefault()}if(e.key==='ArrowLeft'){strip.scrollBy({left:-cardStep()});e.preventDefault()}});
 /* arrastrar con el mouse */
 let dragX=null,dragL=0,moved=false;
@@ -993,7 +1018,7 @@ $('#jmClose').addEventListener('click',closeJob);jobModal.addEventListener('clic
 /* Modal de proyecto */
 const modal=$('#modal');let lastFocus=null;
 function openProject(p,opener){const d=p[lang];lastFocus=opener||document.activeElement;
-  $('#mImg').src=p.img;$('#mImg').alt=d[0];$('#mTitle').textContent=d[0];$('#mType').textContent=d[1];$('#mDesc').textContent=d[2];$('#mUrl').href=p.url;
+  $('#mImg').src=p.img;$('#mImg').alt=d[0];$('#mTitle').textContent=d[0];$('#mType').textContent=d[1];$('#mDesc').textContent=d[2];$('#mUrl').href=p.url;const ml=$('#mLive');ml.hidden=!p.live;if(p.live)ml.href=withLang(p.live);
   modal.classList.add('open');document.body.classList.add('locked');$('#mClose').focus()}
 function closeModal(){modal.classList.remove('open');document.body.classList.remove('locked');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('#mClose').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
