@@ -586,7 +586,7 @@ section,footer{position:relative;scroll-margin-top:84px}
         <div class="wrap scroller">
           <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span data-i18n="scroll_hint">Desliza para ver más</span></span>
           <div class="sbar" id="sbar" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="fill" id="sfill"></i><span class="thumb" id="sthumb"></span></div>
-          <span class="count" id="workCount">01 / 07</span>
+          <span class="count" id="workCount">01 / 08</span>
         </div>
       </div>
     </div>
@@ -719,7 +719,7 @@ const T={
   title:"Sergio Coll Ramírez | Diseñador gráfico y motion designer",
   cvpdf:"assets/cv/Sergio-Coll-Ramirez-CV-ES.pdf",cvweb:"https://sergiocr9991-beep.github.io/CV-Sergio-Coll/",
   portrait_alt:"Retrato profesional de Sergio Coll Ramírez",
-  svc:{ctv:["CTV y video online","L-shapes, pre-roll y branded motion para Connected TV y OLV.",["L-shape","Pre-roll","OLV"]],ix:["Formatos interactivos","Rich media en HTML5 con interacción real: raspar, tocar y revelar.",["HTML5","Scratch","Google Web Designer"]],motion:["Motion y campañas","Animación de marca y piezas para televisión, redes y canales digitales.",["TV","Social","Motion graphics"]],brand:["Dirección de arte y branding","Identidad visual, fotomontaje y dirección de arte para producto y marca.",["Identidad","Fotomontaje","Logotipo"]]}
+  svc:{ctv:["CTV y video online","L-shapes, pre-roll y branded motion para Connected TV y OLV.",["L-shape","Pre-roll","OLV"]],ix:["Formatos interactivos","Rich media en HTML5 y prototipos web con interacción real: raspar, revelar y comparar.",["HTML5","Scratch","Google Web Designer","UX/UI"]],motion:["Motion y campañas","Animación de marca y piezas para televisión, redes y canales digitales.",["TV","Social","Motion graphics"]],brand:["Dirección de arte y branding","Identidad visual, fotomontaje y dirección de arte para producto y marca.",["Identidad","Fotomontaje","Logotipo"]]}
  },
  en:{
   skip:"Skip intro",nav_about:"About",nav_work:"Services and work",nav_exp:"Experience",nav_edu:"Education",nav_cta:"Let's talk",
@@ -748,12 +748,14 @@ const T={
   title:"Sergio Coll Ramírez | Graphic designer and motion designer",
   cvpdf:"assets/cv/Sergio-Coll-Ramirez-CV-EN.pdf",cvweb:"https://sergiocr9991-beep.github.io/CV-Sergio-Coll/en/",
   portrait_alt:"Professional portrait of Sergio Coll Ramírez",
-  svc:{ctv:["CTV and online video","L-shapes, pre-roll and branded motion for Connected TV and OLV.",["L-shape","Pre-roll","OLV"]],ix:["Interactive formats","HTML5 rich media with real interaction: scratch, tap and reveal.",["HTML5","Scratch","Google Web Designer"]],motion:["Motion and campaigns","Brand animation and assets for television, social and digital channels.",["TV","Social","Motion graphics"]],brand:["Art direction and branding","Visual identity, photo compositing and art direction for products and brands.",["Identity","Compositing","Logo"]]}
+  svc:{ctv:["CTV and online video","L-shapes, pre-roll and branded motion for Connected TV and OLV.",["L-shape","Pre-roll","OLV"]],ix:["Interactive formats","HTML5 rich media and web prototypes with real interaction: scratch, reveal and compare.",["HTML5","Scratch","Google Web Designer","UX/UI"]],motion:["Motion and campaigns","Brand animation and assets for television, social and digital channels.",["TV","Social","Motion graphics"]],brand:["Art direction and branding","Visual identity, photo compositing and art direction for products and brands.",["Identity","Compositing","Logo"]]}
  }
 };
 const SVC_ORDER=['ctv','ix','motion','brand'];
-const SVC_LEAD={ctv:['cn','sr'],ix:['sc'],motion:['d1','bs','dr'],brand:['mr','bs','dr']};
+const SVC_LEAD={ctv:['cn','sr'],ix:['sc','ca'],motion:['d1','bs','dr'],brand:['mr','bs','dr']};
+const COMPARADOR='https://sergiocr9991-beep.github.io/Aplicativo-Comparador/';
 const SVC_LIVE={ctv:'formatos/#cuarteto-v1',ix:'formatos/#poker-scratch'};
+const isExt=u=>/^https?:/.test(u);
 const SVC_ICO={ctv:'<path d="M3 5h18v11H3zM8 20h8"/><path d="M10 9v4l3.5-2z" fill="currentColor" stroke="none"/>',ix:'<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v3.5A5.5 5.5 0 0 1 12.5 20h-1A5.5 5.5 0 0 1 6 14.5V12a1.5 1.5 0 0 1 3 0"/>',motion:'<path d="M4 17c3-9 6-9 8-5s5 4 8-5"/><circle cx="4" cy="17" r="1.6" fill="currentColor"/><circle cx="20" cy="7" r="1.6" fill="currentColor"/>',brand:'<path d="M12 3l2.6 5.6L20 9.4l-4 4 1 5.6-5-2.8-5 2.8 1-5.6-4-4 5.4-.8z"/>'};
 const REEL='https://www.youtube.com/@sergioramirez6791/videos';
 
@@ -762,6 +764,9 @@ const P=[
  {k:'sr',img:'assets/projects/showreel-2027.jpg',url:'https://www.behance.net/gallery/259375111/Showreel-2027',svc:['ctv','motion'],
   es:['Showreel 2027','Motion reel · 30 s','Recorrido de 30 segundos por mi trabajo en motion graphics, publicidad digital, Connected TV y video online.'],
   en:['Showreel 2027','Motion reel · 30 s','A 30-second overview of my work in motion graphics, digital advertising, Connected TV and online video.']},
+ {k:'ca',img:'assets/projects/comparador-ia-retail.jpg',url:'https://www.behance.net/gallery/259770003/Comparador-IA-Retail-UXUI-y-prototipo-web-con-IA',live:COMPARADOR,svc:['ix'],
+  es:['Comparador IA Retail','UX/UI · Prototipo web con IA','Herramienta web que compara presentaciones de un mismo producto, las convierte a una unidad común y explica cuál rinde más por lo que pagas. Incluye diseño de servicio, interfaz y prototipo funcional. Proyecto final de la Especialización en Diseño y Creación con IA, UTadeo 2026.'],
+  en:['Comparador IA Retail','UX/UI · AI web prototype','A web tool that compares different sizes of the same product, converts them to a common unit and explains which one gives you more for your money. Includes service design, interface and a working prototype. Final project for the Specialization in Design and Creation with AI, UTadeo 2026.']},
  {k:'cn',img:'assets/projects/cuarteto-de-nos.jpg',url:'https://www.behance.net/gallery/259766879/Cuarteto-de-Nos-CTV-L-shape-Branded-Motion',live:'formatos/#cuarteto-v1',svc:['ctv','motion'],
   es:['Cuarteto de Nos','CTV L-shape · 2 versiones','Branded motion para Connected TV en dos versiones con lenguajes visuales opuestos. El video se integra a un marco de marca con ticker y CTA clicable.'],
   en:['Cuarteto de Nos','CTV L-shape · 2 versions','Branded motion for Connected TV in two versions with opposite visual languages. The video settles into a branded frame with a ticker and a clickable CTA.']},
@@ -897,7 +902,7 @@ function withLang(u){return u.replace('/#','/?lang='+lang+'#')}
 function buildServices(){const t=T[lang];
   rail.innerHTML=SVC_ORDER.map((k,i)=>{const [ti,d,tags]=t.svc[k],list=svcProjects(k),n=list.length;
     const lead=SVC_LEAD[k].map(x=>P.find(p=>p.k===x)).filter(Boolean);const imgs=lead.slice(0,3).map(p=>`<img src="${p.img}" alt="" loading="lazy" decoding="async">`).join('');
-    const live=SVC_LIVE[k]?`<a href="${withLang(SVC_LIVE[k])}">${t.svc_live} <span aria-hidden="true">↗</span></a>`:'';
+    const live=SVC_LIVE[k]?`<a href="${withLang(SVC_LIVE[k])}"${isExt(SVC_LIVE[k])?' target="_blank" rel="noopener"':''}>${t.svc_live} <span aria-hidden="true">↗</span></a>`:'';
     return `<article class="svc${filter===k?' sel':''}" data-k="${k}"><div class="svc-media" aria-hidden="true"><span class="svc-num">${String(i+1).padStart(2,'0')}</span><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${SVC_ICO[k]}</svg></span>${imgs}</div>
       <div class="svc-body"><h3>${ti}</h3><p>${d}</p><ul class="svc-tags">${tags.map(x=>`<li>${x}</li>`).join('')}</ul>
       <div class="svc-foot"><button type="button" aria-pressed="${filter===k}">${t.svc_see} <small>${n}</small></button>${live}</div></div></article>`}).join('');
@@ -1018,7 +1023,7 @@ $('#jmClose').addEventListener('click',closeJob);jobModal.addEventListener('clic
 /* Modal de proyecto */
 const modal=$('#modal');let lastFocus=null;
 function openProject(p,opener){const d=p[lang];lastFocus=opener||document.activeElement;
-  $('#mImg').src=p.img;$('#mImg').alt=d[0];$('#mTitle').textContent=d[0];$('#mType').textContent=d[1];$('#mDesc').textContent=d[2];$('#mUrl').href=p.url;const ml=$('#mLive');ml.hidden=!p.live;if(p.live)ml.href=withLang(p.live);
+  $('#mImg').src=p.img;$('#mImg').alt=d[0];$('#mTitle').textContent=d[0];$('#mType').textContent=d[1];$('#mDesc').textContent=d[2];$('#mUrl').href=p.url;const ml=$('#mLive');ml.hidden=!p.live;if(p.live){ml.href=withLang(p.live);if(isExt(p.live)){ml.target='_blank';ml.rel='noopener'}else{ml.removeAttribute('target');ml.removeAttribute('rel')}}
   modal.classList.add('open');document.body.classList.add('locked');$('#mClose').focus()}
 function closeModal(){modal.classList.remove('open');document.body.classList.remove('locked');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('#mClose').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
